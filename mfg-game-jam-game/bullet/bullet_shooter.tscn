@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://620ausyivfcj"]
+
+[ext_resource type="Script" uid="uid://1bbkv0lpf8md" path="res://bullet/bullet_shooter.gd" id="1_gby2f"]
+
+[node name="BulletShooter" type="Marker2D" unique_id=613416271]
+script = ExtResource("1_gby2f")

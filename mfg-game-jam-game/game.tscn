@@ -1,6 +1,29 @@
 [gd_scene format=3 uid="uid://do4q4ipmamk5j"]
 
 [ext_resource type="Script" uid="uid://bkuca7nvdp4cu" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://bin1pfmkw56fp" path="res://player/player.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://c33dx7qxa2e8x" path="res://player_movement.gd" id="3_feb5d"]
+
+[sub_resource type="Curve2D" id="Curve2D_fc0e3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 50, 20, 0, 0, 0, 0, 50, 340)
+}
+point_count = 2
 
 [node name="Game" type="Node" unique_id=1333059479]
 script = ExtResource("1_80nbo")
+
+[node name="Player" parent="." unique_id=460816699 groups=["Player"] instance=ExtResource("2_e2o6t")]
+position = Vector2(46, 39)
+
+[node name="PlayerPath" type="Path2D" parent="." unique_id=1859738592]
+curve = SubResource("Curve2D_fc0e3")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="PlayerPath" unique_id=293278752]
+position = Vector2(50, 180)
+rotation = 1.5707964
+progress = 160.0
+loop = false
+script = ExtResource("3_feb5d")
+
+[node name="Projectiles" type="Node2D" parent="." unique_id=1038379452 groups=["Projectiles"]]

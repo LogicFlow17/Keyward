@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bin1pfmkw56fp"]
+
+[ext_resource type="Script" uid="uid://ixxjjxlikjs1" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Script" uid="uid://1bbkv0lpf8md" path="res://bullet/bullet_shooter.gd" id="3_g1dw6"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rkbax"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[node name="Player" type="CharacterBody2D" unique_id=460816699 groups=["Player"]]
+motion_mode = 1
+script = ExtResource("1_rkbax")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1912358967]
+scale = Vector2(0.25, 0.25)
+texture = SubResource("CompressedTexture2D_rkbax")
+
+[node name="BulletShooter" type="Marker2D" parent="." unique_id=1879351528]
+position = Vector2(28, 0)
+script = ExtResource("3_g1dw6")
+metadata/_custom_type_script = "uid://1bbkv0lpf8md"
