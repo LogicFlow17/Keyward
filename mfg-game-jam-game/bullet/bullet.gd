@@ -20,14 +20,7 @@ func _physics_process(delta: float) -> void:
 	position += velocity * delta
 
 func _on_area_entered(area: Area2D) -> void:
-	if area is Bullet and enemy_bullet == area.enemy_bullet:
-		if area.strength >= strength:
-			print(OS.get_keycode_string(key))
-			area.strength += 1
-			KeyManager.add_key(key, false)
-			print(strength, area.strength)
-			self.queue_free()
-	else:
+	if not area is Bullet or enemy_bullet != area.enemy_bullet:
 		if enemy_bullet:
 			KeyManager.remove_key(key, true)
 		else:
