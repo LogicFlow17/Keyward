@@ -16,5 +16,5 @@ func shoot_key(key):
 	var bullet = bullet_scene.instantiate()
 	bullet.key = key
 	bullet.position = global_position
-	bullet.linear_velocity = Vector2(50, 0)
+	bullet.velocity = Vector2(50, 0)
 	get_tree().get_first_node_in_group("Projectiles").add_child(bullet)
