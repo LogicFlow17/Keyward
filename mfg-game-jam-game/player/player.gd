@@ -11,6 +11,6 @@ func _process(delta: float) -> void:
 	pass
 
 func _input(event: InputEvent):
-	if event is InputEventKey and not KeyManager.check_if_key_pressed(event, true):
-		KeyManager.add_key(event, true)
-		$BulletShooter.shoot_key(event)
+	if event is InputEventKey and event.pressed and not KeyManager.check_if_key_pressed(event.keycode):
+		KeyManager.add_key(event.keycode, true)
+		$BulletShooter.shoot_key(event.keycode)

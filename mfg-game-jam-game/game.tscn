@@ -4,12 +4,19 @@
 [ext_resource type="PackedScene" uid="uid://bin1pfmkw56fp" path="res://player/player.tscn" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://c33dx7qxa2e8x" path="res://player_movement.gd" id="3_feb5d"]
 [ext_resource type="PackedScene" uid="uid://b5b12te5slgxd" path="res://enemy/basic_enemy.tscn" id="4_fc0e3"]
+[ext_resource type="Script" uid="uid://ca3uajbuouepx" path="res://enemy/basic_enemy_resource.gd" id="5_7jktm"]
 
 [sub_resource type="Curve2D" id="Curve2D_fc0e3"]
 _data = {
 "points": PackedVector2Array(0, 0, 0, 0, 50, 20, 0, 0, 0, 0, 50, 340)
 }
 point_count = 2
+
+[sub_resource type="Resource" id="Resource_mj27f"]
+script = ExtResource("5_7jktm")
+max_health = 3
+bullet_speed = 200
+metadata/_custom_type_script = "uid://ca3uajbuouepx"
 
 [node name="Game" type="Node" unique_id=1333059479]
 script = ExtResource("1_80nbo")
@@ -31,3 +38,12 @@ script = ExtResource("3_feb5d")
 
 [node name="Enemy" parent="." unique_id=233920474 instance=ExtResource("4_fc0e3")]
 position = Vector2(582, 173)
+stats = SubResource("Resource_mj27f")
+
+[node name="GUI" type="Control" parent="." unique_id=1331785470]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Space" type="Node2D" parent="." unique_id=66399095]

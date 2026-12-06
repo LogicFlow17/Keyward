@@ -13,15 +13,16 @@ func _process(delta: float) -> void:
 	pass
 
 func add_key(key, player):
-	if not check_if_key_pressed(key, player) and key.pressed:
-		var key_list = get_list(player)
-		key_list.append(key.keycode)
-		print(key_list)
+	if key is int:
+		if player:
+			if not check_if_key_pressed(key):
+				player_keys.append(key)
+		else:
+			enemy_keys.append(key)
 
-func check_if_key_pressed(key, player) -> bool:
-	var key_list = get_list(player)
-	for current_key in key_list:
-		if current_key == key.keycode:
+func check_if_key_pressed(key) -> bool:
+	for current_key in player_keys:
+		if current_key == key:
 			return true
 	return false
 
@@ -33,4 +34,5 @@ func get_list(player):
 
 func remove_key(key, player):
 	var key_list = get_list(player)
-	key_list.erase(key.keycode)
+	if key is int:
+		key_list.erase(key)

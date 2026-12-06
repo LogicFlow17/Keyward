@@ -19,8 +19,8 @@ func _process(delta: float) -> void:
 
 func take_damage(area: Area2D):
 	health -= 1
-	print("ouch")
 	if health <= 0:
 		emit_signal("died")
+		
 	else:
 		emit_signal("hit")

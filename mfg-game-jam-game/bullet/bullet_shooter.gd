@@ -19,4 +19,5 @@ func shoot_key(key):
 	bullet.key = key
 	bullet.position = global_position
 	bullet.velocity = bullet_velocity
+	bullet.enemy_bullet = shoot_enemy_bullets
 	get_tree().get_first_node_in_group("Projectiles").add_child(bullet)

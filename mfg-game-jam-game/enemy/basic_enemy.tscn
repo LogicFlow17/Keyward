@@ -32,6 +32,11 @@ texture = ExtResource("2_p200p")
 flip_h = true
 
 [node name="BulletShooter" type="Marker2D" parent="." unique_id=1086558816]
+position = Vector2(-30, 0)
 script = ExtResource("3_pmsee")
 bullet_velocity = Vector2(-100, 0)
 metadata/_custom_type_script = "uid://1bbkv0lpf8md"
+
+[node name="MovementTimer" type="Timer" parent="." unique_id=1768599594]
+wait_time = 2.0
+autostart = true
