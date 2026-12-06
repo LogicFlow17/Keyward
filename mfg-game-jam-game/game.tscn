@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bkuca7nvdp4cu" path="res://game.gd" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://bin1pfmkw56fp" path="res://player/player.tscn" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://c33dx7qxa2e8x" path="res://player_movement.gd" id="3_feb5d"]
+[ext_resource type="PackedScene" uid="uid://b5b12te5slgxd" path="res://enemy/basic_enemy.tscn" id="4_fc0e3"]
 
 [sub_resource type="Curve2D" id="Curve2D_fc0e3"]
 _data = {
@@ -13,7 +14,7 @@ point_count = 2
 [node name="Game" type="Node" unique_id=1333059479]
 script = ExtResource("1_80nbo")
 
-[node name="Player" parent="." unique_id=460816699 groups=["Player"] instance=ExtResource("2_e2o6t")]
+[node name="Player" parent="." unique_id=460816699 instance=ExtResource("2_e2o6t")]
 position = Vector2(46, 39)
 
 [node name="PlayerPath" type="Path2D" parent="." unique_id=1859738592]
@@ -27,3 +28,6 @@ loop = false
 script = ExtResource("3_feb5d")
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=1038379452 groups=["Projectiles"]]
+
+[node name="Enemy" parent="." unique_id=233920474 instance=ExtResource("4_fc0e3")]
+position = Vector2(582, 173)

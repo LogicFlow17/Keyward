@@ -1,20 +1,38 @@
 [gd_scene format=3 uid="uid://bin1pfmkw56fp"]
 
 [ext_resource type="Script" uid="uid://ixxjjxlikjs1" path="res://player/player.gd" id="1_rkbax"]
+[ext_resource type="Texture2D" uid="uid://b1v3ruirachet" path="res://player/PlayerSprite.png" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://1bbkv0lpf8md" path="res://bullet/bullet_shooter.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://p30jlls4f725" path="res://components/health/health_componment.gd" id="4_yw30f"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_rkbax"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
+size = Vector2(9, 24)
 
 [node name="Player" type="CharacterBody2D" unique_id=460816699 groups=["Player"]]
 motion_mode = 1
 script = ExtResource("1_rkbax")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1912358967]
-scale = Vector2(0.25, 0.25)
-texture = SubResource("CompressedTexture2D_rkbax")
+scale = Vector2(2, 2)
+texture = ExtResource("2_g1dw6")
 
 [node name="BulletShooter" type="Marker2D" parent="." unique_id=1879351528]
 position = Vector2(28, 0)
 script = ExtResource("3_g1dw6")
+bullet_velocity = Vector2(200, 0)
+shoot_enemy_bullets = false
 metadata/_custom_type_script = "uid://1bbkv0lpf8md"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2011958291 node_paths=PackedStringArray("hitbox")]
+script = ExtResource("4_yw30f")
+max_health = 3
+hitbox = NodePath("../Hurtbox")
+metadata/_custom_type_script = "uid://p30jlls4f725"
+
+[node name="Hurtbox" type="Area2D" parent="." unique_id=120526327]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=8546625]
+position = Vector2(2.5, 0)
+shape = SubResource("RectangleShape2D_u2l1p")

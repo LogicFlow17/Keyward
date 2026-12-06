@@ -1,6 +1,7 @@
 extends Node
 
-var keys_pressed = []
+var player_keys = []
+var enemy_keys = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,13 +12,25 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func add_key(key):
-	if not check_if_key_pressed(key) and key.pressed:
-		keys_pressed.append(key)
-		print(OS.get_keycode_string(key.keycode))
+func add_key(key, player):
+	if not check_if_key_pressed(key, player) and key.pressed:
+		var key_list = get_list(player)
+		key_list.append(key.keycode)
+		print(key_list)
 
-func check_if_key_pressed(key) -> bool:
-	for current_key in keys_pressed:
-		if current_key.keycode == key.keycode:
+func check_if_key_pressed(key, player) -> bool:
+	var key_list = get_list(player)
+	for current_key in key_list:
+		if current_key == key.keycode:
 			return true
 	return false
+
+func get_list(player):
+	if player:
+		return player_keys
+	else:
+		return enemy_keys
+
+func remove_key(key, player):
+	var key_list = get_list(player)
+	key_list.erase(key.keycode)

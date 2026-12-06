@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b5b12te5slgxd"]
+
+[ext_resource type="Script" uid="uid://dqe8enb178oeb" path="res://enemy/basic_enemy.gd" id="1_mj27f"]
+[ext_resource type="Script" uid="uid://p30jlls4f725" path="res://components/health/health_componment.gd" id="1_ppra6"]
+[ext_resource type="Texture2D" uid="uid://b1v3ruirachet" path="res://player/PlayerSprite.png" id="2_p200p"]
+[ext_resource type="Script" uid="uid://1bbkv0lpf8md" path="res://bullet/bullet_shooter.gd" id="3_pmsee"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
+size = Vector2(20, 32)
+
+[node name="BasicEnemy" type="CharacterBody2D" unique_id=233920474]
+motion_mode = 1
+script = ExtResource("1_mj27f")
+
+[node name="HealthComponent" type="Node" parent="." unique_id=922685076 node_paths=PackedStringArray("hitbox")]
+script = ExtResource("1_ppra6")
+max_health = 3
+hitbox = NodePath("../Area2D")
+metadata/_custom_type_script = "uid://p30jlls4f725"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=185526152]
+collision_layer = 2
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1843227382]
+shape = SubResource("RectangleShape2D_u2l1p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=318207546]
+modulate = Color(1, 0, 0, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("2_p200p")
+flip_h = true
+
+[node name="BulletShooter" type="Marker2D" parent="." unique_id=1086558816]
+script = ExtResource("3_pmsee")
+bullet_velocity = Vector2(-100, 0)
+metadata/_custom_type_script = "uid://1bbkv0lpf8md"
