@@ -14,9 +14,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func shoot_key(key):
+func shoot_key(keys):
 	var bullet = bullet_scene.instantiate()
-	bullet.key = key
+	bullet.keys = keys
 	bullet.position = global_position
 	bullet.velocity = bullet_velocity
 	bullet.enemy_bullet = shoot_enemy_bullets

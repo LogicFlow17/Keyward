@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b5b12te5slgxd" path="res://enemy/basic_enemy.tscn" id="4_fc0e3"]
 [ext_resource type="Script" uid="uid://ca3uajbuouepx" path="res://enemy/basic_enemy_resource.gd" id="5_7jktm"]
 [ext_resource type="Script" uid="uid://by4yxeq3hneyq" path="res://disabled_label.gd" id="6_ryrav"]
+[ext_resource type="Script" uid="uid://iry41wuiue67" path="res://label.gd" id="7_eow3j"]
 
 [sub_resource type="Curve2D" id="Curve2D_fc0e3"]
 _data = {
@@ -81,3 +82,11 @@ offset_right = 640.0
 offset_bottom = 361.0
 text = "Can't Use:"
 script = ExtResource("6_ryrav")
+
+[node name="Label" type="Label" parent="GUI" unique_id=64971898]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 317.0
+offset_right = 43.0
+offset_bottom = 340.0
+script = ExtResource("7_eow3j")

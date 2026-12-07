@@ -17,8 +17,7 @@ func _process(delta: float) -> void:
 func make_move():
 	if abs(get_tree().get_first_node_in_group("Player").global_position.y - global_position.y) < 50:
 		if len(KeyManager.enemy_keys) > 0:
-			$BulletShooter.shoot_key(KeyManager.enemy_keys[0])
+			$BulletShooter.shoot_key([KeyManager.enemy_keys[0]])
 			KeyManager.remove_key(KeyManager.enemy_keys[0], false)
 		else:
-			$BulletShooter.shoot_key(null)
-			KeyManager.remove_key(null, false)
+			$BulletShooter.shoot_key([])
