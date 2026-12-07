@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://ca2fv0ougp7o1" path="res://icon.svg" id="2_6wip1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
+resource_local_to_scene = true
 size = Vector2(16, 16)
 
 [node name="Bullet" type="Area2D" unique_id=1906977566]

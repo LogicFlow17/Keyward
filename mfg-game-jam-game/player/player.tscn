@@ -6,7 +6,12 @@
 [ext_resource type="Script" uid="uid://p30jlls4f725" path="res://components/health/health_componment.gd" id="4_yw30f"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
+resource_local_to_scene = true
 size = Vector2(9, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yw30f"]
+resource_local_to_scene = true
+size = Vector2(28, 32)
 
 [node name="Player" type="CharacterBody2D" unique_id=460816699 groups=["Player"]]
 motion_mode = 1
@@ -36,3 +41,9 @@ collision_mask = 4
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=8546625]
 position = Vector2(2.5, 0)
 shape = SubResource("RectangleShape2D_u2l1p")
+
+[node name="Hitbox" type="Area2D" parent="." unique_id=773644470]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1082875502]
+position = Vector2(2, 0)
+shape = SubResource("RectangleShape2D_yw30f")

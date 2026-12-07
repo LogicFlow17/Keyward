@@ -20,6 +20,5 @@ func _input(event: InputEvent):
 		else:
 			$BulletShooter.shoot_key([event.keycode])
 	elif Input.is_action_just_released("hold_bullets") and len(held_keys) > 0:
-		print(held_keys)
 		$BulletShooter.shoot_key(held_keys.duplicate())
 		held_keys.clear()

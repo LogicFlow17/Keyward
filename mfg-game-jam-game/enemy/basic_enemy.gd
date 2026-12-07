@@ -1,12 +1,12 @@
 extends CharacterBody2D
 class_name BasicEnemy
 
-@export var stats: BasicEnemyResource
+@export var config: BasicEnemyResource
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	$HealthComponent.max_health = stats.max_health
-	$BulletShooter.bullet_velocity.x = stats.bullet_speed * -1.0
+	$HealthComponent.max_health = config.max_health
+	$BulletShooter.bullet_velocity.x = config.bullet_speed * -1.0
 	$MovementTimer.timeout.connect(make_move)
 
 

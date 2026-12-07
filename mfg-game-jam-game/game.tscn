@@ -20,10 +20,8 @@ size = Vector2(41, 371)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
 size = Vector2(41, 371)
 
-[sub_resource type="Resource" id="Resource_mj27f"]
+[sub_resource type="Resource" id="Resource_tql8b"]
 script = ExtResource("5_7jktm")
-max_health = 3
-bullet_speed = 200
 metadata/_custom_type_script = "uid://ca3uajbuouepx"
 
 [node name="Game" type="Node" unique_id=1333059479]
@@ -62,11 +60,11 @@ collision_mask = 6
 position = Vector2(674, 181)
 shape = SubResource("RectangleShape2D_ryrav")
 
-[node name="Enemies" type="Node2D" parent="Space" unique_id=284860417]
+[node name="Enemies" type="Node2D" parent="Space" unique_id=284860417 groups=["Enemies"]]
 
-[node name="Enemy" parent="Space/Enemies" unique_id=233920474 instance=ExtResource("4_fc0e3")]
-position = Vector2(400, 173)
-stats = SubResource("Resource_mj27f")
+[node name="BasicEnemy" parent="Space" unique_id=233920474 instance=ExtResource("4_fc0e3")]
+position = Vector2(312, 154)
+config = SubResource("Resource_tql8b")
 
 [node name="GUI" type="Control" parent="." unique_id=1331785470]
 layout_mode = 3
@@ -84,6 +82,7 @@ text = "Can't Use:"
 script = ExtResource("6_ryrav")
 
 [node name="Label" type="Label" parent="GUI" unique_id=64971898]
+visible = false
 layout_mode = 0
 offset_left = 3.0
 offset_top = 317.0
