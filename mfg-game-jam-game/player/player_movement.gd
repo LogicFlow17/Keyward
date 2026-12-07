@@ -8,11 +8,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	get_tree().get_first_node_in_group("Player").position = lerp(get_tree().get_first_node_in_group("Player").position, position, 0.4)
+	if get_tree().get_first_node_in_group("Player"):
+		get_tree().get_first_node_in_group("Player").position = lerp(get_tree().get_first_node_in_group("Player").position, position, 0.4)
 
 func _input(event):
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == 4:
-			progress_ratio -= 0.1
+			progress_ratio -= 0.125
 		elif event.button_index == 5:
-			progress_ratio += 0.1
+			progress_ratio += 0.125

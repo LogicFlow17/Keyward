@@ -4,6 +4,7 @@ class_name BulletShooter
 var bullet_scene = load("res://bullet/bullet.tscn")
 @export var bullet_velocity: Vector2
 @export var shoot_enemy_bullets := true
+@export var animation_player: AnimationPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -21,3 +22,5 @@ func shoot_key(keys):
 	bullet.velocity = bullet_velocity
 	bullet.enemy_bullet = shoot_enemy_bullets
 	get_tree().get_first_node_in_group("Projectiles").add_child(bullet)
+	if not animation_player.is_playing():
+		animation_player.play("shoot")

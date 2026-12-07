@@ -13,6 +13,72 @@ size = Vector2(9, 24)
 resource_local_to_scene = true
 size = Vector2(28, 32)
 
+[sub_resource type="Animation" id="Animation_tql8b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fxa6p"]
+resource_name = "hit"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.19607843, 0.2, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hfyau"]
+resource_name = "shoot"
+length = 0.16667000869251786
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(4, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yw30f"]
+_data = {
+&"RESET": SubResource("Animation_tql8b"),
+&"hit": SubResource("Animation_fxa6p"),
+&"shoot": SubResource("Animation_hfyau")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=460816699 groups=["Player"]]
 motion_mode = 1
 script = ExtResource("1_rkbax")
@@ -21,17 +87,19 @@ script = ExtResource("1_rkbax")
 scale = Vector2(2, 2)
 texture = ExtResource("2_g1dw6")
 
-[node name="BulletShooter" type="Marker2D" parent="." unique_id=1879351528]
+[node name="BulletShooter" type="Marker2D" parent="." unique_id=1879351528 node_paths=PackedStringArray("animation_player")]
 position = Vector2(28, 0)
 script = ExtResource("3_g1dw6")
-bullet_velocity = Vector2(200, 0)
+bullet_velocity = Vector2(400, 0)
 shoot_enemy_bullets = false
+animation_player = NodePath("../AnimationPlayer")
 metadata/_custom_type_script = "uid://1bbkv0lpf8md"
 
-[node name="HealthComponent" type="Node" parent="." unique_id=2011958291 node_paths=PackedStringArray("hitbox")]
+[node name="HealthComponent" type="Node" parent="." unique_id=2011958291 node_paths=PackedStringArray("hitbox", "animation_player")]
 script = ExtResource("4_yw30f")
 max_health = 3
 hitbox = NodePath("../Hurtbox")
+animation_player = NodePath("../AnimationPlayer")
 metadata/_custom_type_script = "uid://p30jlls4f725"
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=120526327]
@@ -47,3 +115,6 @@ shape = SubResource("RectangleShape2D_u2l1p")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=1082875502]
 position = Vector2(2, 0)
 shape = SubResource("RectangleShape2D_yw30f")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2038247595]
+libraries/ = SubResource("AnimationLibrary_yw30f")

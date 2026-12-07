@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dqe8enb178oeb" path="res://enemy/basic_enemy.gd" id="1_mj27f"]
 [ext_resource type="Script" uid="uid://p30jlls4f725" path="res://components/health/health_componment.gd" id="1_ppra6"]
-[ext_resource type="Texture2D" uid="uid://b1v3ruirachet" path="res://player/PlayerSprite.png" id="2_p200p"]
 [ext_resource type="Script" uid="uid://1bbkv0lpf8md" path="res://bullet/bullet_shooter.gd" id="3_pmsee"]
+[ext_resource type="Texture2D" uid="uid://b2jq8dbknt5cw" path="res://enemy/BasicEnemy.png" id="3_tql8b"]
 [ext_resource type="Script" uid="uid://cvoah55m8n0fu" path="res://components/enemy_detect/enemy_detect_component.gd" id="5_tql8b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
@@ -14,14 +14,81 @@ size = Vector2(20, 32)
 resource_local_to_scene = true
 size = Vector2(28, 32)
 
+[sub_resource type="Animation" id="Animation_tql8b"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_fxa6p"]
+resource_name = "hit"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 0.19607843, 0.2, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hfyau"]
+resource_name = "shoot"
+length = 0.16667000869251786
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(4, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5ulx6"]
+_data = {
+&"RESET": SubResource("Animation_tql8b"),
+&"hit": SubResource("Animation_fxa6p"),
+&"shoot": SubResource("Animation_hfyau")
+}
+
 [node name="BasicEnemy" type="CharacterBody2D" unique_id=233920474]
 motion_mode = 1
 script = ExtResource("1_mj27f")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=922685076 node_paths=PackedStringArray("hitbox")]
+[node name="HealthComponent" type="Node" parent="." unique_id=922685076 node_paths=PackedStringArray("hitbox", "animation_player")]
 script = ExtResource("1_ppra6")
 max_health = 3
 hitbox = NodePath("../Area2D")
+animation_player = NodePath("../AnimationPlayer")
 metadata/_custom_type_script = "uid://p30jlls4f725"
 
 [node name="Area2D" type="Area2D" parent="." unique_id=185526152]
@@ -32,15 +99,14 @@ collision_mask = 4
 shape = SubResource("RectangleShape2D_u2l1p")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=318207546]
-modulate = Color(1, 0, 0, 1)
 scale = Vector2(2, 2)
-texture = ExtResource("2_p200p")
-flip_h = true
+texture = ExtResource("3_tql8b")
 
-[node name="BulletShooter" type="Marker2D" parent="." unique_id=1086558816]
+[node name="BulletShooter" type="Marker2D" parent="." unique_id=1086558816 node_paths=PackedStringArray("animation_player")]
 position = Vector2(-30, 0)
 script = ExtResource("3_pmsee")
 bullet_velocity = Vector2(-100, 0)
+animation_player = NodePath("../AnimationPlayer")
 metadata/_custom_type_script = "uid://1bbkv0lpf8md"
 
 [node name="MovementTimer" type="Timer" parent="." unique_id=1768599594]
@@ -57,3 +123,6 @@ shape = SubResource("RectangleShape2D_mj27f")
 [node name="EnemyDetectComponent" type="Node2D" parent="." unique_id=1816833218]
 script = ExtResource("5_tql8b")
 metadata/_custom_type_script = "uid://cvoah55m8n0fu"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1310624315]
+libraries/ = SubResource("AnimationLibrary_5ulx6")
