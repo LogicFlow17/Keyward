@@ -15,6 +15,7 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent):
 	if event is InputEventKey and event.pressed and not KeyManager.check_if_key_pressed(event.keycode):
 		KeyManager.add_key(event.keycode, true)
+		print(event.keycode)
 		if Input.is_action_pressed("hold_bullets"):
 			held_keys.append(event.keycode)
 		else:

@@ -22,11 +22,11 @@ func level_up():
 
 func spawn_waves():
 	for column in 3:
-		for row in 9:
+		for row in 8:
 			var enemy = basic_enemy.instantiate()
 			var enemy_config = BasicEnemyResource.new()
 			enemy.global_position.x = 600 - (column * 36)
-			enemy.global_position.y = 52 + (row * 32)
+			enemy.global_position.y = 36 + (row * 32)
 			enemy_config.max_health = 1
 			enemy_config.bullet_speed = 300
 			enemy_config.movement_speed = 2.0

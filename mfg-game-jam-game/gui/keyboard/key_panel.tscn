@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bua6wc8ryy4ua"]
+
+[ext_resource type="Script" uid="uid://blksy1x2mfej2" path="res://gui/keyboard/key_panel.gd" id="1_3rd5i"]
+
+[node name="KeyPanel" type="ColorRect" unique_id=514286532]
+offset_right = 40.0
+offset_bottom = 40.0
+color = Color(1, 0, 0, 1)
+script = ExtResource("1_3rd5i")

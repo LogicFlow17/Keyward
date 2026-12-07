@@ -3,11 +3,13 @@
 [ext_resource type="Script" uid="uid://bkuca7nvdp4cu" path="res://game.gd" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://bin1pfmkw56fp" path="res://player/player.tscn" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://c33dx7qxa2e8x" path="res://player/player_movement.gd" id="3_feb5d"]
-[ext_resource type="Script" uid="uid://by4yxeq3hneyq" path="res://disabled_label.gd" id="6_ryrav"]
+[ext_resource type="Texture2D" uid="uid://wynsr0entpix" path="res://gui/keyboard/Keyboard.png" id="4_7jktm"]
+[ext_resource type="PackedScene" uid="uid://bua6wc8ryy4ua" path="res://gui/keyboard/key_panel.tscn" id="5_eow3j"]
+[ext_resource type="Shader" uid="uid://sw2w5ipoq0br" path="res://gui/keyboard/keyboard.gdshader" id="5_ryrav"]
 
 [sub_resource type="Curve2D" id="Curve2D_fc0e3"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 50, 52, 0, 0, 0, 0, 50, 308)
+"points": PackedVector2Array(0, 0, 0, 0, 50, 36, 0, 0, 0, 0, 50, 260)
 }
 point_count = 2
 
@@ -43,6 +45,9 @@ func _process(delta: float) -> void:
 		text += \" \"
 "
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u2l1p"]
+shader = ExtResource("5_ryrav")
+
 [node name="Game" type="Node" unique_id=1333059479]
 script = ExtResource("1_80nbo")
 
@@ -55,7 +60,7 @@ position = Vector2(50, 180)
 curve = SubResource("Curve2D_fc0e3")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="Space/PlayerPath" unique_id=293278752]
-position = Vector2(50, 180)
+position = Vector2(50, 164.0004)
 rotation = 1.5707964
 progress = 128.0
 loop = false
@@ -109,15 +114,6 @@ anchors_preset = 0
 offset_right = 640.0
 offset_bottom = 360.0
 
-[node name="DisabledLabel" type="Label" parent="GUI" unique_id=1752579444]
-layout_mode = 0
-offset_left = 1.0
-offset_top = 338.0
-offset_right = 640.0
-offset_bottom = 361.0
-text = "Can't Use:"
-script = ExtResource("6_ryrav")
-
 [node name="Label" type="Label" parent="GUI" unique_id=64971898]
 visible = false
 layout_mode = 0
@@ -130,7 +126,559 @@ script = SubResource("GDScript_fc0e3")
 [node name="Label2" type="Label" parent="GUI" unique_id=841000883]
 layout_mode = 0
 offset_left = 505.0
-offset_top = 8.0
+offset_top = 335.0
 offset_right = 632.0
-offset_bottom = 31.0
+offset_bottom = 358.0
 text = "Enemies Left: 45"
+
+[node name="Keyboard" type="Control" parent="GUI" unique_id=2053531037]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="KeyPanel" parent="GUI/Keyboard" unique_id=514286532 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 230.0
+offset_top = 290.0
+offset_right = 239.0
+offset_bottom = 302.0
+keycode = 96
+
+[node name="KeyPanel2" parent="GUI/Keyboard" unique_id=1693466445 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 239.0
+offset_top = 290.0
+offset_right = 251.0
+offset_bottom = 302.0
+keycode = 49
+
+[node name="KeyPanel3" parent="GUI/Keyboard" unique_id=991387215 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 252.0
+offset_top = 290.0
+offset_right = 265.0
+offset_bottom = 302.0
+keycode = 50
+
+[node name="KeyPanel4" parent="GUI/Keyboard" unique_id=1118831168 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 265.0
+offset_top = 290.0
+offset_right = 277.0
+offset_bottom = 302.0
+keycode = 51
+
+[node name="KeyPanel5" parent="GUI/Keyboard" unique_id=1584007074 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 278.0
+offset_top = 290.0
+offset_right = 291.0
+offset_bottom = 302.0
+keycode = 52
+
+[node name="KeyPanel6" parent="GUI/Keyboard" unique_id=135506075 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 291.0
+offset_top = 290.0
+offset_right = 303.0
+offset_bottom = 302.0
+keycode = 53
+
+[node name="KeyPanel7" parent="GUI/Keyboard" unique_id=285128730 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 304.0
+offset_top = 290.0
+offset_right = 316.0
+offset_bottom = 302.0
+keycode = 54
+
+[node name="KeyPanel8" parent="GUI/Keyboard" unique_id=896943961 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 317.0
+offset_top = 290.0
+offset_right = 329.0
+offset_bottom = 302.0
+keycode = 55
+
+[node name="KeyPanel9" parent="GUI/Keyboard" unique_id=1436982465 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 329.0
+offset_top = 290.0
+offset_right = 343.0
+offset_bottom = 302.0
+keycode = 56
+
+[node name="KeyPanel10" parent="GUI/Keyboard" unique_id=1156835069 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 342.0
+offset_top = 290.0
+offset_right = 355.0
+offset_bottom = 302.0
+keycode = 57
+
+[node name="KeyPanel11" parent="GUI/Keyboard" unique_id=570833625 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 356.0
+offset_top = 290.0
+offset_right = 369.0
+offset_bottom = 302.0
+keycode = 48
+
+[node name="KeyPanel12" parent="GUI/Keyboard" unique_id=318139982 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 369.0
+offset_top = 290.0
+offset_right = 381.0
+offset_bottom = 302.0
+keycode = 45
+
+[node name="KeyPanel13" parent="GUI/Keyboard" unique_id=253339076 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 382.0
+offset_top = 290.0
+offset_right = 395.0
+offset_bottom = 302.0
+keycode = 61
+
+[node name="KeyPanel14" parent="GUI/Keyboard" unique_id=1999466991 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 395.0
+offset_top = 290.0
+offset_right = 412.0
+offset_bottom = 302.0
+keycode = 4194308
+
+[node name="KeyPanel15" parent="GUI/Keyboard" unique_id=1299995648 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 231.0
+offset_top = 304.0
+offset_right = 242.0
+offset_bottom = 315.0
+keycode = 4194306
+
+[node name="KeyPanel16" parent="GUI/Keyboard" unique_id=915728213 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 244.0
+offset_top = 304.0
+offset_right = 257.0
+offset_bottom = 315.0
+keycode = 81
+
+[node name="KeyPanel17" parent="GUI/Keyboard" unique_id=60743851 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 257.0
+offset_top = 304.0
+offset_right = 269.0
+offset_bottom = 315.0
+keycode = 87
+
+[node name="KeyPanel18" parent="GUI/Keyboard" unique_id=560459708 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 269.0
+offset_top = 304.0
+offset_right = 283.0
+offset_bottom = 315.0
+keycode = 69
+
+[node name="KeyPanel19" parent="GUI/Keyboard" unique_id=1968947780 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 283.0
+offset_top = 304.0
+offset_right = 295.0
+offset_bottom = 315.0
+keycode = 82
+
+[node name="KeyPanel20" parent="GUI/Keyboard" unique_id=1096895532 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 296.0
+offset_top = 304.0
+offset_right = 308.0
+offset_bottom = 315.0
+keycode = 84
+
+[node name="KeyPanel21" parent="GUI/Keyboard" unique_id=1818541401 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 309.0
+offset_top = 304.0
+offset_right = 321.0
+offset_bottom = 315.0
+keycode = 89
+
+[node name="KeyPanel22" parent="GUI/Keyboard" unique_id=634757930 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 322.0
+offset_top = 304.0
+offset_right = 334.0
+offset_bottom = 315.0
+keycode = 85
+
+[node name="KeyPanel23" parent="GUI/Keyboard" unique_id=1333714758 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 335.0
+offset_top = 304.0
+offset_right = 347.0
+offset_bottom = 315.0
+keycode = 73
+
+[node name="KeyPanel24" parent="GUI/Keyboard" unique_id=665975284 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 348.0
+offset_top = 304.0
+offset_right = 360.0
+offset_bottom = 315.0
+keycode = 79
+
+[node name="KeyPanel25" parent="GUI/Keyboard" unique_id=890100667 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 361.0
+offset_top = 304.0
+offset_right = 373.0
+offset_bottom = 315.0
+keycode = 80
+
+[node name="KeyPanel26" parent="GUI/Keyboard" unique_id=23069310 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 374.0
+offset_top = 304.0
+offset_right = 385.0
+offset_bottom = 315.0
+keycode = 91
+
+[node name="KeyPanel27" parent="GUI/Keyboard" unique_id=979959076 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 387.0
+offset_top = 304.0
+offset_right = 399.0
+offset_bottom = 315.0
+keycode = 93
+
+[node name="KeyPanel28" parent="GUI/Keyboard" unique_id=1829614573 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 400.0
+offset_top = 304.0
+offset_right = 411.0
+offset_bottom = 315.0
+keycode = 35
+
+[node name="KeyPanel29" parent="GUI/Keyboard" unique_id=1790718734 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 231.0
+offset_top = 318.0
+offset_right = 248.0
+offset_bottom = 329.0
+keycode = 4194329
+
+[node name="KeyPanel30" parent="GUI/Keyboard" unique_id=987458152 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 249.0
+offset_top = 318.0
+offset_right = 261.0
+offset_bottom = 329.0
+keycode = 65
+
+[node name="KeyPanel31" parent="GUI/Keyboard" unique_id=1083941388 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 262.0
+offset_top = 318.0
+offset_right = 275.0
+offset_bottom = 329.0
+keycode = 83
+
+[node name="KeyPanel32" parent="GUI/Keyboard" unique_id=1812897950 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 275.0
+offset_top = 318.0
+offset_right = 287.0
+offset_bottom = 329.0
+keycode = 68
+
+[node name="KeyPanel33" parent="GUI/Keyboard" unique_id=787115371 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 287.0
+offset_top = 318.0
+offset_right = 301.0
+offset_bottom = 329.0
+keycode = 70
+
+[node name="KeyPanel34" parent="GUI/Keyboard" unique_id=530857430 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 301.0
+offset_top = 318.0
+offset_right = 313.0
+offset_bottom = 329.0
+keycode = 71
+
+[node name="KeyPanel35" parent="GUI/Keyboard" unique_id=1244428045 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 314.0
+offset_top = 318.0
+offset_right = 327.0
+offset_bottom = 329.0
+keycode = 72
+
+[node name="KeyPanel36" parent="GUI/Keyboard" unique_id=596337263 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 328.0
+offset_top = 318.0
+offset_right = 339.0
+offset_bottom = 329.0
+keycode = 74
+
+[node name="KeyPanel37" parent="GUI/Keyboard" unique_id=107035145 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 340.0
+offset_top = 318.0
+offset_right = 353.0
+offset_bottom = 329.0
+keycode = 75
+
+[node name="KeyPanel38" parent="GUI/Keyboard" unique_id=120805787 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 353.0
+offset_top = 318.0
+offset_right = 365.0
+offset_bottom = 329.0
+keycode = 76
+
+[node name="KeyPanel39" parent="GUI/Keyboard" unique_id=854532090 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 366.0
+offset_top = 318.0
+offset_right = 378.0
+offset_bottom = 329.0
+keycode = 59
+
+[node name="KeyPanel40" parent="GUI/Keyboard" unique_id=1688651771 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 378.0
+offset_top = 318.0
+offset_right = 392.0
+offset_bottom = 329.0
+keycode = 39
+
+[node name="KeyPanel41" parent="GUI/Keyboard" unique_id=1494963158 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 392.0
+offset_top = 318.0
+offset_right = 412.0
+offset_bottom = 329.0
+keycode = 4194309
+
+[node name="KeyPanel42" parent="GUI/Keyboard" unique_id=4250966 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 231.0
+offset_top = 332.0
+offset_right = 256.0
+offset_bottom = 343.0
+keycode = 4194325
+
+[node name="KeyPanel43" parent="GUI/Keyboard" unique_id=347836794 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 257.0
+offset_top = 332.0
+offset_right = 269.0
+offset_bottom = 343.0
+keycode = 90
+
+[node name="KeyPanel44" parent="GUI/Keyboard" unique_id=1718019556 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 270.0
+offset_top = 332.0
+offset_right = 282.0
+offset_bottom = 343.0
+keycode = 88
+
+[node name="KeyPanel45" parent="GUI/Keyboard" unique_id=350977740 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 284.0
+offset_top = 332.0
+offset_right = 294.0
+offset_bottom = 343.0
+keycode = 67
+
+[node name="KeyPanel46" parent="GUI/Keyboard" unique_id=701744798 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 297.0
+offset_top = 332.0
+offset_right = 307.0
+offset_bottom = 343.0
+keycode = 86
+
+[node name="KeyPanel47" parent="GUI/Keyboard" unique_id=723376898 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 310.0
+offset_top = 332.0
+offset_right = 321.0
+offset_bottom = 343.0
+keycode = 66
+
+[node name="KeyPanel48" parent="GUI/Keyboard" unique_id=1582613379 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 323.0
+offset_top = 332.0
+offset_right = 334.0
+offset_bottom = 343.0
+keycode = 78
+
+[node name="KeyPanel49" parent="GUI/Keyboard" unique_id=1132651608 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 335.0
+offset_top = 332.0
+offset_right = 347.0
+offset_bottom = 343.0
+keycode = 77
+
+[node name="KeyPanel50" parent="GUI/Keyboard" unique_id=1330823460 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 349.0
+offset_top = 332.0
+offset_right = 359.0
+offset_bottom = 343.0
+keycode = 44
+
+[node name="KeyPanel51" parent="GUI/Keyboard" unique_id=1451253277 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 361.0
+offset_top = 332.0
+offset_right = 373.0
+offset_bottom = 343.0
+keycode = 46
+
+[node name="KeyPanel52" parent="GUI/Keyboard" unique_id=1462416679 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 374.0
+offset_top = 332.0
+offset_right = 385.0
+offset_bottom = 343.0
+keycode = 47
+
+[node name="KeyPanel53" parent="GUI/Keyboard" unique_id=844155505 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 387.0
+offset_top = 332.0
+offset_right = 399.0
+offset_bottom = 343.0
+keycode = 4194320
+
+[node name="KeyPanel54" parent="GUI/Keyboard" unique_id=237378925 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 231.0
+offset_top = 346.0
+offset_right = 256.0
+offset_bottom = 357.0
+keycode = 4194326
+
+[node name="KeyPanel55" parent="GUI/Keyboard" unique_id=1601286768 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 257.0
+offset_top = 346.0
+offset_right = 282.0
+offset_bottom = 357.0
+keycode = 4194328
+
+[node name="KeyPanel56" parent="GUI/Keyboard" unique_id=2004112675 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 283.0
+offset_top = 346.0
+offset_right = 360.0
+offset_bottom = 357.0
+keycode = 32
+
+[node name="KeyPanel57" parent="GUI/Keyboard" unique_id=655458604 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 361.0
+offset_top = 346.0
+offset_right = 373.0
+offset_bottom = 357.0
+keycode = 92
+
+[node name="KeyPanel58" parent="GUI/Keyboard" unique_id=835883747 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 374.0
+offset_top = 346.0
+offset_right = 386.0
+offset_bottom = 357.0
+keycode = 4194319
+
+[node name="KeyPanel59" parent="GUI/Keyboard" unique_id=1768919453 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 387.0
+offset_top = 346.0
+offset_right = 399.0
+offset_bottom = 357.0
+keycode = 4194322
+
+[node name="KeyPanel60" parent="GUI/Keyboard" unique_id=865206101 instance=ExtResource("5_eow3j")]
+z_index = -2
+layout_mode = 0
+offset_left = 400.0
+offset_top = 346.0
+offset_right = 412.0
+offset_bottom = 357.0
+keycode = 4194321
+
+[node name="KeyboardImage" type="Sprite2D" parent="GUI/Keyboard" unique_id=663586192]
+z_index = -2
+material = SubResource("ShaderMaterial_u2l1p")
+position = Vector2(321, 323)
+texture = ExtResource("4_7jktm")
+region_rect = Rect2(0, 0, 8.346298, 13.110744)
