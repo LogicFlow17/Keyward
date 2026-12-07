@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://do4q4ipmamk5j"]
+
+[ext_resource type="Script" uid="uid://bkuca7nvdp4cu" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="PackedScene" uid="uid://bin1pfmkw56fp" path="res://player/player.tscn" id="2_e2o6t"]
+[ext_resource type="Script" uid="uid://c33dx7qxa2e8x" path="res://player/player_movement.gd" id="3_feb5d"]
+[ext_resource type="Script" uid="uid://by4yxeq3hneyq" path="res://disabled_label.gd" id="6_ryrav"]
+
+[sub_resource type="Curve2D" id="Curve2D_fc0e3"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 50, 52, 0, 0, 0, 0, 50, 308)
+}
+point_count = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
+size = Vector2(41, 371)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
+size = Vector2(41, 371)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cnel"]
+size = Vector2(746, 35)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
+size = Vector2(746, 35)
+
+[sub_resource type="GDScript" id="GDScript_fc0e3"]
+script/source = "extends Label
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	text = \"Enemies: \"
+	for key in KeyManager.enemy_keys:
+		if key >= 400000 or String.chr(key) == \"�\":
+			text += OS.get_keycode_string(key)
+		else:
+			text += String.chr(key)
+		text += \" \"
+"
+
+[node name="Game" type="Node" unique_id=1333059479]
+script = ExtResource("1_80nbo")
+
+[node name="Space" type="Node2D" parent="." unique_id=66399095]
+
+[node name="Player" parent="Space" unique_id=460816699 instance=ExtResource("2_e2o6t")]
+position = Vector2(50, 180)
+
+[node name="PlayerPath" type="Path2D" parent="Space" unique_id=1859738592]
+curve = SubResource("Curve2D_fc0e3")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Space/PlayerPath" unique_id=293278752]
+position = Vector2(50, 180)
+rotation = 1.5707964
+progress = 128.0
+loop = false
+script = ExtResource("3_feb5d")
+
+[node name="Projectiles" type="Node2D" parent="Space" unique_id=1038379452 groups=["Projectiles"]]
+
+[node name="EnemyBulletCatcher" type="Area2D" parent="Space" unique_id=1857643606]
+collision_layer = 4
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Space/EnemyBulletCatcher" unique_id=1289985439]
+position = Vector2(-28.5, 175.5)
+shape = SubResource("RectangleShape2D_u2l1p")
+
+[node name="PlayerBulletCatcher" type="Area2D" parent="Space" unique_id=1505750219]
+collision_layer = 4
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Space/PlayerBulletCatcher" unique_id=296667651]
+position = Vector2(674, 181)
+shape = SubResource("RectangleShape2D_ryrav")
+
+[node name="Enemies" type="Node2D" parent="Space" unique_id=284860417 groups=["Enemies"]]
+
+[node name="LeftEnemyBuffer" type="Area2D" parent="Space" unique_id=219878331]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Space/LeftEnemyBuffer" unique_id=1567164628]
+position = Vector2(317, 11)
+shape = SubResource("RectangleShape2D_6cnel")
+
+[node name="RightEnemyBuffer" type="Area2D" parent="Space" unique_id=395335850]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Space/RightEnemyBuffer" unique_id=1589459051]
+position = Vector2(323, 353)
+shape = SubResource("RectangleShape2D_eow3j")
+
+[node name="Background" type="ColorRect" parent="Space" unique_id=1337851039]
+z_index = -2
+offset_left = -49.0
+offset_top = -46.0
+offset_right = 711.0
+offset_bottom = 414.0
+color = Color(0, 0, 0.07450981, 1)
+
+[node name="GUI" type="Control" parent="." unique_id=1331785470]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 640.0
+offset_bottom = 360.0
+
+[node name="DisabledLabel" type="Label" parent="GUI" unique_id=1752579444]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 338.0
+offset_right = 640.0
+offset_bottom = 361.0
+text = "Can't Use:"
+script = ExtResource("6_ryrav")
+
+[node name="Label" type="Label" parent="GUI" unique_id=64971898]
+visible = false
+layout_mode = 0
+offset_left = 3.0
+offset_top = 317.0
+offset_right = 43.0
+offset_bottom = 340.0
+script = SubResource("GDScript_fc0e3")
+
+[node name="Label2" type="Label" parent="GUI" unique_id=841000883]
+layout_mode = 0
+offset_left = 505.0
+offset_top = 8.0
+offset_right = 632.0
+offset_bottom = 31.0
+text = "Enemies Left: 45"

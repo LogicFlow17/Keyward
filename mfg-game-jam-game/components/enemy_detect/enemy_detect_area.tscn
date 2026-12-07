@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cfh68ccqnr3kr"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
+resource_local_to_scene = true
+size = Vector2(30, 30)
+
+[node name="EnemyDetectArea" type="Area2D" unique_id=1269872860]
+collision_layer = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=140855285]
+shape = SubResource("RectangleShape2D_u2l1p")
