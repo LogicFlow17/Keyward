@@ -26,7 +26,6 @@ func spawn_waves():
 	for column in col_amount:
 		for row in 8:
 			var current_column = (5-col_amount+column)
-			print(row + (current_column * 8))
 			var enemy = basic_enemy.instantiate()
 			var enemy_config = BasicEnemyResource.new()
 			enemy.get_node("EnemyGridComponent").grid_position = row + (current_column * 8)

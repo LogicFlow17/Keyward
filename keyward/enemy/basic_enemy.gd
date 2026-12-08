@@ -18,10 +18,10 @@ func _process(delta: float) -> void:
 
 func make_move():
 	$EnemyGridComponent.check_surrounding_area()
-	if get_tree().get_first_node_in_group("Player").global_position.y - global_position.y < -2 and $EnemyGridComponent.left_open:
+	if get_tree().get_first_node_in_group("Player") and get_tree().get_first_node_in_group("Player").global_position.y - global_position.y < -2 and $EnemyGridComponent.left_open:
 		$Sprite2D.position.y += 32
 		$EnemyGridComponent.move_enemy(-1)
-	elif get_tree().get_first_node_in_group("Player").global_position.y - global_position.y > 2 and $EnemyGridComponent.right_open:
+	elif get_tree().get_first_node_in_group("Player") and get_tree().get_first_node_in_group("Player").global_position.y - global_position.y > 2 and $EnemyGridComponent.right_open:
 		$Sprite2D.position.y -= 32
 		$EnemyGridComponent.move_enemy(1)
 	elif get_tree().get_first_node_in_group("Player") and abs(get_tree().get_first_node_in_group("Player").global_position.y - global_position.y) < 33 and $EnemyGridComponent.unobstructed:
