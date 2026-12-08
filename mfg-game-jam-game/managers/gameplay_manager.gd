@@ -4,10 +4,11 @@ var basic_enemy = load("res://enemy/basic_enemy.tscn")
 
 @export var score = 0
 @export var level = 1
-
+@export var enemy_grid = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	for tile in 40:
+		enemy_grid.append(null)
 	spawn_waves()
 
 
@@ -21,14 +22,17 @@ func level_up():
 	spawn_waves()
 
 func spawn_waves():
-	for column in 3:
+	var col_amount = min(3 + int(level / 3), 5)
+	for column in col_amount:
 		for row in 8:
+			var current_column = (5-col_amount+column)
+			print(row + (current_column * 8))
 			var enemy = basic_enemy.instantiate()
 			var enemy_config = BasicEnemyResource.new()
-			enemy.global_position.x = 600 - (column * 36)
-			enemy.global_position.y = 36 + (row * 32)
-			enemy_config.max_health = 1
-			enemy_config.bullet_speed = 300
-			enemy_config.movement_speed = 2.0
+			enemy.get_node("EnemyGridComponent").grid_position = row + (current_column * 8)
+			enemy_grid[row + (current_column * 8)] = enemy
+			enemy_config.max_health = level
+			enemy_config.bullet_speed = 300 + (level * 20)
+			enemy_config.movement_speed = 2.0 - (level * 0.1)
 			enemy.config = enemy_config
 			get_tree().get_first_node_in_group("Enemies").add_child(enemy)

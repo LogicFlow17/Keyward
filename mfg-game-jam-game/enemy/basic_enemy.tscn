@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://p30jlls4f725" path="res://components/health/health_componment.gd" id="1_ppra6"]
 [ext_resource type="Script" uid="uid://1bbkv0lpf8md" path="res://bullet/bullet_shooter.gd" id="3_pmsee"]
 [ext_resource type="Texture2D" uid="uid://b2jq8dbknt5cw" path="res://enemy/BasicEnemy.png" id="3_tql8b"]
-[ext_resource type="Script" uid="uid://cvoah55m8n0fu" path="res://components/enemy_detect/enemy_detect_component.gd" id="5_tql8b"]
+[ext_resource type="Script" uid="uid://cvoah55m8n0fu" path="res://components/enemy_detect/enemy_grid_component.gd" id="5_tql8b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
 resource_local_to_scene = true
@@ -87,15 +87,15 @@ script = ExtResource("1_mj27f")
 [node name="HealthComponent" type="Node" parent="." unique_id=922685076 node_paths=PackedStringArray("hitbox", "animation_player")]
 script = ExtResource("1_ppra6")
 max_health = 3
-hitbox = NodePath("../Area2D")
+hitbox = NodePath("../Hurtbox")
 animation_player = NodePath("../AnimationPlayer")
 metadata/_custom_type_script = "uid://p30jlls4f725"
 
-[node name="Area2D" type="Area2D" parent="." unique_id=185526152]
+[node name="Hurtbox" type="Area2D" parent="." unique_id=185526152]
 collision_layer = 2
 collision_mask = 4
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1843227382]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox" unique_id=1843227382]
 shape = SubResource("RectangleShape2D_u2l1p")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=318207546]
@@ -120,7 +120,7 @@ collision_mask = 9
 position = Vector2(2, 0)
 shape = SubResource("RectangleShape2D_mj27f")
 
-[node name="EnemyDetectComponent" type="Node2D" parent="." unique_id=1816833218]
+[node name="EnemyGridComponent" type="Node2D" parent="." unique_id=1816833218]
 script = ExtResource("5_tql8b")
 metadata/_custom_type_script = "uid://cvoah55m8n0fu"
 

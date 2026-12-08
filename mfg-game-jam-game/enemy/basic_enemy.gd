@@ -14,10 +14,17 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	$Sprite2D.position = lerp($Sprite2D.position, Vector2(0.0, 0.0), 0.4)
 
 func make_move():
-	if get_tree().get_first_node_in_group("Player") and abs(get_tree().get_first_node_in_group("Player").global_position.y - global_position.y) < 50 and $EnemyDetectComponent.front_open:
+	$EnemyGridComponent.check_surrounding_area()
+	if get_tree().get_first_node_in_group("Player").global_position.y - global_position.y < -2 and $EnemyGridComponent.left_open:
+		$Sprite2D.position.y += 32
+		$EnemyGridComponent.move_enemy(-1)
+	elif get_tree().get_first_node_in_group("Player").global_position.y - global_position.y > 2 and $EnemyGridComponent.right_open:
+		$Sprite2D.position.y -= 32
+		$EnemyGridComponent.move_enemy(1)
+	elif get_tree().get_first_node_in_group("Player") and abs(get_tree().get_first_node_in_group("Player").global_position.y - global_position.y) < 33 and $EnemyGridComponent.unobstructed:
 		if len(KeyManager.enemy_keys) > 0:
 			$BulletShooter.shoot_key([KeyManager.enemy_keys[0]])
 			KeyManager.remove_key(KeyManager.enemy_keys[0], false)

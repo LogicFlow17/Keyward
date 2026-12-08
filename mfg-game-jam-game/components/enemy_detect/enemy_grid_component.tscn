@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cfm5fxn124gvi"]
+
+[ext_resource type="Script" uid="uid://cvoah55m8n0fu" path="res://components/enemy_detect/enemy_grid_component.gd" id="1_42g2d"]
+
+[node name="EnemyGridComponent" type="Node2D" unique_id=1605447307]
+script = ExtResource("1_42g2d")

@@ -21,10 +21,10 @@ size = Vector2(41, 371)
 size = Vector2(41, 371)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6cnel"]
-size = Vector2(746, 35)
+size = Vector2(746, 47)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
-size = Vector2(746, 35)
+size = Vector2(746, 83.5)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u2l1p"]
 shader = ExtResource("5_ryrav")
@@ -71,14 +71,14 @@ shape = SubResource("RectangleShape2D_ryrav")
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Space/LeftEnemyBuffer" unique_id=1567164628]
-position = Vector2(317, 11)
+position = Vector2(317, -24.5)
 shape = SubResource("RectangleShape2D_6cnel")
 
 [node name="RightEnemyBuffer" type="Area2D" parent="Space" unique_id=395335850]
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Space/RightEnemyBuffer" unique_id=1589459051]
-position = Vector2(323, 353)
+position = Vector2(323, 328.75)
 shape = SubResource("RectangleShape2D_eow3j")
 
 [node name="Background" type="ColorRect" parent="Space" unique_id=1337851039]
