@@ -17,13 +17,22 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	position += velocity * delta
+	if not enemy_bullet and position.x > 640:
+		queue_free()
+	elif enemy_bullet and position.x < 0:
+		queue_free()
+		if len(keys) > 0 and get_tree().get_first_node_in_group("Player"):
+			get_tree().get_first_node_in_group("Player").get_node("HealthComponent").take_damage(self)
 
 func _on_area_entered(area: Area2D) -> void:
-	if not area is Bullet or enemy_bullet != area.enemy_bullet:
-		if enemy_bullet:
-			for key in keys:
-				KeyManager.remove_key(key, true)
-		else:
-			for key in keys:
-				KeyManager.add_key(key, false)
-		self.queue_free()
+	if area is Bullet and enemy_bullet != area.enemy_bullet:
+		for key in keys:
+			KeyManager.remove_key(key, true)
+	elif area.get_parent() is Player:
+		for key in keys:
+			KeyManager.remove_key(key, true)
+	elif area.get_parent() is BasicEnemy:
+		for key in keys:
+			KeyManager.add_key(key, false)
+	if not(area is Bullet and enemy_bullet == area.enemy_bullet):
+		queue_free()

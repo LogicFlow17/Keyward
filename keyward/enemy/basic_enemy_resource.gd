@@ -1,7 +1,7 @@
 extends Resource
 class_name BasicEnemyResource
 
-@export var sprite: SpriteFrames
+@export var enemy_type: int
 @export var max_health: int
 @export var bullet_speed: int
 @export var movement_speed: float

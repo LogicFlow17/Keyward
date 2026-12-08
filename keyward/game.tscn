@@ -14,18 +14,6 @@ _data = {
 }
 point_count = 2
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
-size = Vector2(41, 371)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ryrav"]
-size = Vector2(41, 371)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6cnel"]
-size = Vector2(746, 47)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_eow3j"]
-size = Vector2(746, 83.5)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_u2l1p"]
 shader = ExtResource("5_ryrav")
 
@@ -49,37 +37,7 @@ script = ExtResource("3_feb5d")
 
 [node name="Projectiles" type="Node2D" parent="Space" unique_id=1038379452 groups=["Projectiles"]]
 
-[node name="EnemyBulletCatcher" type="Area2D" parent="Space" unique_id=1857643606]
-collision_layer = 4
-collision_mask = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Space/EnemyBulletCatcher" unique_id=1289985439]
-position = Vector2(-28.5, 175.5)
-shape = SubResource("RectangleShape2D_u2l1p")
-
-[node name="PlayerBulletCatcher" type="Area2D" parent="Space" unique_id=1505750219]
-collision_layer = 4
-collision_mask = 6
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Space/PlayerBulletCatcher" unique_id=296667651]
-position = Vector2(674, 181)
-shape = SubResource("RectangleShape2D_ryrav")
-
 [node name="Enemies" type="Node2D" parent="Space" unique_id=284860417 groups=["Enemies"]]
-
-[node name="LeftEnemyBuffer" type="Area2D" parent="Space" unique_id=219878331]
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Space/LeftEnemyBuffer" unique_id=1567164628]
-position = Vector2(317, -24.5)
-shape = SubResource("RectangleShape2D_6cnel")
-
-[node name="RightEnemyBuffer" type="Area2D" parent="Space" unique_id=395335850]
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Space/RightEnemyBuffer" unique_id=1589459051]
-position = Vector2(323, 328.75)
-shape = SubResource("RectangleShape2D_eow3j")
 
 [node name="Background" type="ColorRect" parent="Space" unique_id=1337851039]
 z_index = -2
@@ -96,13 +54,21 @@ offset_right = 640.0
 offset_bottom = 360.0
 script = ExtResource("4_eow3j")
 
-[node name="EnemiesLabel" type="Label" parent="HUD" unique_id=841000883]
+[node name="EnemiesLabel" type="Label" parent="HUD" unique_id=312403256]
 layout_mode = 0
 offset_left = 505.0
 offset_top = 335.0
 offset_right = 632.0
 offset_bottom = 358.0
 text = "Enemies Left: 45"
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=841000883]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 337.0
+offset_right = 143.0
+offset_bottom = 360.0
+text = "Score: 0"
 
 [node name="Keyboard" type="Control" parent="HUD" unique_id=2053531037]
 anchors_preset = 0
