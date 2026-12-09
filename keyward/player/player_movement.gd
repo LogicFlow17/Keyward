@@ -14,6 +14,6 @@ func _process(delta: float) -> void:
 func _input(event):
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == 4:
-			progress_ratio -= 0.125
+			progress_ratio -= 0.142857
 		elif event.button_index == 5:
-			progress_ratio += 0.125
+			progress_ratio += 0.142857

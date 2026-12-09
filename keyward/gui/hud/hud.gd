@@ -1,10 +1,5 @@
-extends Resource
-class_name BasicEnemyResource
+extends Control
 
-@export var sprite: SpriteFrames
-@export var max_health: int
-@export var bullet_speed: int
-@export var movement_speed: float
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -13,4 +8,5 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	pass
+	$EnemiesLabel.text = "Enemies Left: "+str(get_tree().get_first_node_in_group("Enemies").get_child_count())
+	$ScoreLabel.text = "Score: "+str(GameplayManager.score)

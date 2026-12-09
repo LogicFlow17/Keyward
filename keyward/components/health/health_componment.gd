@@ -23,6 +23,8 @@ func take_damage(area: Area2D):
 	if health <= 0:
 		emit_signal("died")
 		get_parent().queue_free()
+		if get_parent() is BasicEnemy:
+			get_parent().get_node("EnemyGridComponent").remove_enemy()
 	else:
 		animation_player.play("hit")
 		emit_signal("hit")
