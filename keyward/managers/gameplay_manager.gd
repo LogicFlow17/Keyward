@@ -27,8 +27,8 @@ func spawn_waves():
 		var enemy_config = BasicEnemyResource.new()
 		enemy_config.enemy_type = clampi(int((current_column / 2.0) + (level/2.0) - 1.0), 1, 3)
 		enemy_config.max_health = enemy_config.enemy_type
-		enemy_config.bullet_speed = 300 - (enemy_config.enemy_type * 50)
-		enemy_config.movement_speed = 2.1 - (level * 0.1)
+		enemy_config.bullet_speed = 350 - (enemy_config.enemy_type * 50)
+		enemy_config.movement_speed = 1.6 - (level * 0.1)
 		for row in 8:
 			var enemy = basic_enemy.instantiate()
 			enemy.get_node("EnemyGridComponent").grid_position = row + (current_column * 8)

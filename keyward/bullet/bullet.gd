@@ -18,6 +18,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	position += velocity * delta
 	if not enemy_bullet and position.x > 640:
+		for key in keys:
+			KeyManager.add_key(key, false)
 		queue_free()
 	elif enemy_bullet and position.x < 0:
 		queue_free()
