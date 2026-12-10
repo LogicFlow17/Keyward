@@ -3,35 +3,55 @@ extends Node
 var basic_enemy = load("res://enemy/basic_enemy.tscn")
 
 @export var score = 0
-@export var level = 1
+@export var wave = 0
+@export var combo = 0
+@export var combo_timer = 1.0
+@export var wave_timer = 10.0
 @export var enemy_grid = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	for tile in 40:
+	for tile in 80:
 		enemy_grid.append(null)
-	spawn_waves()
+	for i in 3:
+		new_wave()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if get_tree().get_first_node_in_group("Enemies").get_child_count() == 0:
-		level_up()
-func level_up():
-	level += 1
-	spawn_waves()
+	combo_timer = max(combo_timer - delta, 0.0)
+	wave_timer = max(wave_timer - delta, 0.0)
+	if combo_timer == 0.0:
+		combo = 0
+	if wave_timer == 0.0:
+		new_wave()
+		wave_timer = 20.0
 
-func spawn_waves():
-	var col_amount = clampi(level,2, 5)
-	for column in col_amount:
-		var current_column = (5-col_amount+column)
-		var enemy_config = BasicEnemyResource.new()
-		enemy_config.enemy_type = clampi(int((current_column / 2.0) + (level/2.0) - 1.0), 1, 3)
-		enemy_config.max_health = enemy_config.enemy_type
-		enemy_config.bullet_speed = 350 - (enemy_config.enemy_type * 50)
-		enemy_config.movement_speed = 1.6 - (level * 0.1)
-		for row in 8:
-			var enemy = basic_enemy.instantiate()
-			enemy.get_node("EnemyGridComponent").grid_position = row + (current_column * 8)
-			enemy_grid[row + (current_column * 8)] = enemy
-			enemy.config = enemy_config
-			get_tree().get_first_node_in_group("Enemies").add_child(enemy)
+func new_wave():
+	wave += 1
+	print(enemy_grid)
+	for ship in 80:
+		var current_ship = enemy_grid[ship]
+		if current_ship != null:
+			current_ship.get_node("EnemyGridComponent").check_surrounding_area()
+			if current_ship.get_node("EnemyGridComponent").front_open:
+				current_ship.get_node("EnemyGridComponent").move_enemy(-8)
+				current_ship.get_node("Sprite2D").position.x += 36
+	spawn_wave()
+
+func add_score(amount):
+	score += int(amount * (combo_timer + 1))
+	combo += 1
+	combo_timer = 1.5
+
+func spawn_wave():
+	var enemy_config = BasicEnemyResource.new()
+	enemy_config.enemy_type = clampi(int(1 + (wave/5)),1, 3)
+	enemy_config.max_health = wave + (enemy_config.enemy_type * 2)
+	enemy_config.bullet_speed = 300 + (wave * 10)
+	for row in 8:
+		var enemy = basic_enemy.instantiate()
+		enemy.get_node("EnemyGridComponent").grid_position = 72 + row
+		enemy.get_node("Sprite2D").position.x += 36
+		enemy_grid[72 + row] = enemy
+		enemy.config = enemy_config
+		get_tree().get_first_node_in_group("Enemies").add_child(enemy)
