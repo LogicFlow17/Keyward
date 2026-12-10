@@ -1,11 +1,17 @@
-[gd_scene format=3 uid="uid://kh7mw8uwag1y"]
+[gd_scene format=4 uid="uid://kh7mw8uwag1y"]
 
 [ext_resource type="Script" uid="uid://61242222b7vr" path="res://bullet/bullet.gd" id="1_k2aps"]
+[ext_resource type="Shader" uid="uid://bldit1vcyvnkd" path="res://bullet/bullet.gdshader" id="2_0qjqd"]
 [ext_resource type="Texture2D" uid="uid://bjwtoo21u3dw6" path="res://bullet/Bullet.png" id="2_6wip1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
 resource_local_to_scene = true
 size = Vector2(16, 16)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hfyau"]
+resource_local_to_scene = true
+shader = ExtResource("2_0qjqd")
+shader_parameter/colour_palette = PackedVector4Array(0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0qjqd"]
 atlas = ExtResource("2_6wip1")
@@ -43,6 +49,7 @@ animations = [{
 collision_layer = 4
 collision_mask = 6
 script = ExtResource("1_k2aps")
+colour_pallettes = Array[PackedColorArray]([PackedColorArray(1, 0.5647059, 0.14117648, 1, 1, 0.7058824, 0.14117648, 1, 1, 0.7882353, 0.05490196, 1), PackedColorArray(0.5882353, 0.26666668, 0.6, 1, 0.6862745, 0.3137255, 0.7019608, 1, 0.8235294, 0.3764706, 0.8392157, 1)])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=483697069]
 shape = SubResource("RectangleShape2D_u2l1p")
@@ -57,6 +64,7 @@ horizontal_alignment = 1
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=833042034]
 z_index = -1
+material = SubResource("ShaderMaterial_hfyau")
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_u2l1p")
 autoplay = "default"
