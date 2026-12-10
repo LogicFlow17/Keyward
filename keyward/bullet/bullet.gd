@@ -22,9 +22,9 @@ func _physics_process(delta: float) -> void:
 			KeyManager.add_key(key, false)
 		queue_free()
 	elif enemy_bullet and position.x < 0:
+		for key in keys:
+			KeyManager.remove_key(key, true)
 		queue_free()
-		if len(keys) > 0 and get_tree().get_first_node_in_group("Player"):
-			get_tree().get_first_node_in_group("Player").get_node("HealthComponent").take_damage(self)
 
 func _on_area_entered(area: Area2D) -> void:
 	if area is Bullet and enemy_bullet != area.enemy_bullet:
