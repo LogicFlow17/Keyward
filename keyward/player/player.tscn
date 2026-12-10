@@ -97,7 +97,7 @@ metadata/_custom_type_script = "uid://1bbkv0lpf8md"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2011958291 node_paths=PackedStringArray("hitbox", "animation_player")]
 script = ExtResource("4_yw30f")
-max_health = 10
+max_health = 5
 hitbox = NodePath("../Hurtbox")
 animation_player = NodePath("../AnimationPlayer")
 metadata/_custom_type_script = "uid://p30jlls4f725"
