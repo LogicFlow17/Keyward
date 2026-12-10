@@ -19,7 +19,8 @@ func _process(delta: float) -> void:
 	pass
 
 func take_damage(area: Area2D):
-	health -= 1
+	if area is Bullet:
+		health -= len(area.keys)
 	if health <= 0:
 		emit_signal("died")
 	else:
