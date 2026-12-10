@@ -28,11 +28,14 @@ func make_move():
 		#$Sprite2D.position.y -= 32
 		#$EnemyGridComponent.move_enemy(1)
 	if get_tree().get_first_node_in_group("Player") and $EnemyGridComponent.unobstructed:
-		if len(KeyManager.enemy_keys) > 0:
-			$BulletShooter.shoot_key([KeyManager.enemy_keys[0]])
-			KeyManager.remove_key(KeyManager.enemy_keys[0], false)
-		else:
-			$BulletShooter.shoot_key([])
+		var keys_to_shoot = []
+		for key in config.enemy_type:
+			if len(KeyManager.enemy_keys) > 0:
+				keys_to_shoot.insert(0, KeyManager.enemy_keys[0])
+				KeyManager.remove_key(KeyManager.enemy_keys[0], false)
+			else:
+				keys_to_shoot.insert(0, null)
+		$BulletShooter.shoot_key(keys_to_shoot)
 		$MovementTimer.start(float(randi_range(30, 3)) / 10.0)
 
 func enemy_hit():
