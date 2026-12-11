@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://trie3xfo1pvq" path="res://enemy/BasicEnemy2.png" id="4_hfyau"]
 [ext_resource type="Texture2D" uid="uid://b2jq8dbknt5cw" path="res://enemy/BasicEnemy1.png" id="5_5ulx6"]
 [ext_resource type="Script" uid="uid://cvoah55m8n0fu" path="res://components/enemy_detect/enemy_grid_component.gd" id="5_tql8b"]
+[ext_resource type="Texture2D" uid="uid://c8wwmusiko526" path="res://enemy/BasicEnemy4.png" id="6_585y5"]
+[ext_resource type="Texture2D" uid="uid://j5egdrlaitt8" path="res://enemy/BasicEnemy5.png" id="7_uieia"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
 resource_local_to_scene = true
@@ -34,6 +36,22 @@ region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ulx6"]
 atlas = ExtResource("3_tql8b")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50tle"]
+atlas = ExtResource("6_585y5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbunq"]
+atlas = ExtResource("6_585y5")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hunk4"]
+atlas = ExtResource("7_uieia")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68qhp"]
+atlas = ExtResource("7_uieia")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u2l1p"]
@@ -70,6 +88,28 @@ animations = [{
 "loop": 1,
 "name": &"3",
 "speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50tle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbunq")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hunk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68qhp")
+}],
+"loop": 1,
+"name": &"5",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mj27f"]
@@ -163,7 +203,7 @@ shape = SubResource("RectangleShape2D_u2l1p")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=147379951]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_u2l1p")
-animation = &"3"
+animation = &"5"
 
 [node name="HealthLabel" type="Label" parent="Sprite2D" unique_id=1015241839]
 offset_left = -6.0

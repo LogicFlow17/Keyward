@@ -8,5 +8,10 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	$EnemiesLabel.text = "Enemies Left: "+str(get_tree().get_first_node_in_group("Enemies").get_child_count())
+	$EnemiesLabel.text = "Wave "+str(GameplayManager.wave)
 	$ScoreLabel.text = "Score: "+str(GameplayManager.score)
+	$ComboLabel.visible = GameplayManager.combo > 1
+	$ComboLabel.text = "x"+str(GameplayManager.combo)+" Combo"
+	$ComboProgressBar.visible = GameplayManager.combo > 1
+	$ComboProgressBar.value = GameplayManager.combo_timer
+	$AddedScoreLabel.text = "+"+str(GameplayManager.score_added)

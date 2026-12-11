@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name BasicEnemy
 
+var explosion_scene = load("res://explosion/explosion.tscn")
 @export var config: BasicEnemyResource
 
 # Called when the node enters the scene tree for the first time.
@@ -8,10 +9,13 @@ func _ready() -> void:
 	$HealthComponent.max_health = config.max_health
 	$HealthComponent.health = $HealthComponent.max_health
 	$BulletShooter.bullet_velocity.x = config.bullet_speed * -1.0
+	$BulletShooter.shoot_explosive_bullets = config.explosive
 	$MovementTimer.start(float(randi_range(60, 10)) / 10.0)
 	$MovementTimer.timeout.connect(make_move)
 	$Sprite2D.play(str(config.enemy_type))
 	$Sprite2D/HealthLabel.text = str($HealthComponent.health)
+	if config.explosive:
+		$Sprite2D.self_modulate = Color(1.0, 0.357, 0.325, 1.0)
 	$HealthComponent.hit.connect(enemy_hit)
 	$HealthComponent.died.connect(enemy_died)
 
@@ -43,5 +47,11 @@ func enemy_hit():
 
 func enemy_died():
 	$EnemyGridComponent.remove_enemy()
+	if config.explosive:
+		var explosion = explosion_scene.instantiate()
+		explosion.explosion_strength = config.enemy_type * 2
+		explosion.explosion_radius = 32
+		explosion.global_position = global_position
+		get_tree().get_first_node_in_group("Projectiles").call_deferred("add_child", explosion)
 	GameplayManager.add_score(150 + ((config.enemy_type - 1) * 200))
 	queue_free()

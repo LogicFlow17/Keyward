@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://btjna8pugmwvx"]
+
+[ext_resource type="Script" uid="uid://frabnwipx7jh" path="res://explosion/explosion.gd" id="1_echoh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u2l1p"]
+resource_local_to_scene = true
+
+[node name="Explosion" type="Area2D" unique_id=1562093178]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_echoh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1750965342]
+shape = SubResource("CircleShape2D_u2l1p")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1829520043]
+
+[node name="Timer" type="Timer" parent="." unique_id=981364115]
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
