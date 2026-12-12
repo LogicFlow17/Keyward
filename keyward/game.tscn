@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://duimnqeuibip7" path="res://gui/hud/hud.gd" id="4_eow3j"]
 [ext_resource type="PackedScene" uid="uid://bua6wc8ryy4ua" path="res://gui/hud/keyboard/key_panel.tscn" id="5_eow3j"]
 [ext_resource type="Shader" uid="uid://sw2w5ipoq0br" path="res://gui/hud/keyboard/keyboard.gdshader" id="5_ryrav"]
+[ext_resource type="Theme" uid="uid://bwxcmad30uumk" path="res://gui/default_theme.tres" id="8_j5wjh"]
 
 [sub_resource type="Curve2D" id="Curve2D_fc0e3"]
 _data = {
@@ -24,14 +25,173 @@ corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cnel"]
-bg_color = Color(0, 0.71100736, 0.71100736, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5wjh"]
+bg_color = Color(0, 0.70980394, 0.70980394, 1)
 corner_radius_top_left = 2
 corner_radius_top_right = 2
 corner_radius_bottom_right = 2
 corner_radius_bottom_left = 2
 
-[node name="Game" type="Node" unique_id=1333059479]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cnel"]
+bg_color = Color(0.82480955, 0.54171985, 1, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vef74"]
+bg_color = Color(0.29411766, 0.79607844, 0.26666668, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hve3p"]
+bg_color = Color(0.99999994, 0.4693854, 0.16438061, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
+[sub_resource type="Animation" id="Animation_j5wjh"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Space/Player:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(50, 180)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Space/Camera2D:offset:x")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("StartLabel:offset_transform_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("StartLabel:modulate:a")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("HUD:position")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 200)]
+}
+
+[sub_resource type="Animation" id="Animation_hve3p"]
+resource_name = "started_cutscene"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("StartLabel:offset_transform_scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.36666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("StartLabel:modulate:a")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.73333335, 1.2666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("HUD:position")
+tracks/2/interp = 2
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(0.21022432, 1),
+"update": 0,
+"values": [Vector2(0, 200), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_vef74"]
+resource_name = "starting_cutscene"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Space/Player:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 0.5),
+"update": 0,
+"values": [Vector2(-600, 164), Vector2(50, 164)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Space/Camera2D:offset:x")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 0.5),
+"update": 0,
+"values": [-650.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hve3p"]
+_data = {
+&"RESET": SubResource("Animation_j5wjh"),
+&"started_cutscene": SubResource("Animation_hve3p"),
+&"starting_cutscene": SubResource("Animation_vef74")
+}
+
+[node name="Game" type="Node" unique_id=1333059479 groups=["Game"]]
 script = ExtResource("1_80nbo")
 
 [node name="Space" type="Node2D" parent="." unique_id=66399095]
@@ -55,25 +215,40 @@ script = ExtResource("3_feb5d")
 
 [node name="Background" type="ColorRect" parent="Space" unique_id=1337851039]
 z_index = -2
-offset_left = -49.0
+offset_left = -690.0
 offset_top = -46.0
 offset_right = 711.0
 offset_bottom = 414.0
 color = Color(0, 0, 0.07450981, 1)
 
+[node name="Camera2D" type="Camera2D" parent="Space" unique_id=1398576848 groups=["Camera"]]
+process_mode = 3
+anchor_mode = 0
+
 [node name="HUD" type="Control" parent="." unique_id=1331785470]
 layout_mode = 3
 anchors_preset = 0
+offset_top = 200.0
 offset_right = 640.0
-offset_bottom = 360.0
+offset_bottom = 560.00006
 script = ExtResource("4_eow3j")
 
-[node name="EnemiesLabel" type="Label" parent="HUD" unique_id=312403256]
+[node name="ColorRect" type="ColorRect" parent="HUD" unique_id=954665306]
+z_index = -2
+layout_mode = 0
+offset_left = 1.0
+offset_top = 283.0
+offset_right = 641.0
+offset_bottom = 383.0
+color = Color(0.36659503, 0.36659437, 0.36659467, 1)
+
+[node name="WaveLabel" type="Label" parent="HUD" unique_id=312403256]
 layout_mode = 0
 offset_left = 505.0
-offset_top = 335.0
+offset_top = 328.0
 offset_right = 632.0
-offset_bottom = 358.0
+offset_bottom = 351.0
+theme = ExtResource("8_j5wjh")
 text = "Wave 1"
 horizontal_alignment = 2
 
@@ -83,6 +258,7 @@ offset_left = 5.0
 offset_top = 326.0
 offset_right = 132.0
 offset_bottom = 358.0
+theme = ExtResource("8_j5wjh")
 theme_override_font_sizes/font_size = 23
 text = "Score: 0"
 
@@ -644,6 +820,7 @@ offset_left = 4.0
 offset_top = 290.0
 offset_right = 82.0
 offset_bottom = 313.0
+theme = ExtResource("8_j5wjh")
 theme_override_colors/font_color = Color(0, 0.70980394, 0.70980394, 1)
 text = "x1 Combo"
 
@@ -653,16 +830,99 @@ offset_left = 3.0
 offset_top = 311.0
 offset_right = 43.0
 offset_bottom = 334.0
+theme = ExtResource("8_j5wjh")
 theme_override_colors/font_color = Color(0.24313726, 0.9019608, 0.21960784, 1)
 
 [node name="ComboProgressBar" type="ProgressBar" parent="HUD" unique_id=1489229884]
 layout_mode = 0
 offset_left = 4.0
-offset_top = 311.0
+offset_top = 309.0
 offset_right = 81.0
-offset_bottom = 314.0
+offset_bottom = 312.0
+theme = ExtResource("8_j5wjh")
 theme_override_styles/background = SubResource("StyleBoxFlat_u2l1p")
-theme_override_styles/fill = SubResource("StyleBoxFlat_6cnel")
+theme_override_styles/fill = SubResource("StyleBoxFlat_j5wjh")
 max_value = 1.5
 value = 1.5
 show_percentage = false
+
+[node name="WaveProgressBar" type="ProgressBar" parent="HUD" unique_id=268134559]
+layout_mode = 0
+offset_left = 553.0
+offset_top = 350.0
+offset_right = 630.0
+offset_bottom = 353.0
+theme = ExtResource("8_j5wjh")
+theme_override_styles/background = SubResource("StyleBoxFlat_u2l1p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_6cnel")
+max_value = 15.0
+value = 1.5
+show_percentage = false
+
+[node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=1157160635]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 349.0
+offset_right = 497.0
+offset_bottom = 352.0
+theme = ExtResource("8_j5wjh")
+theme_override_styles/background = SubResource("StyleBoxFlat_u2l1p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_vef74")
+max_value = 5.0
+value = 5.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="HUD" unique_id=30624894]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 328.0
+offset_right = 547.0
+offset_bottom = 351.0
+theme = ExtResource("8_j5wjh")
+text = "Health:"
+
+[node name="ExplosiveBulletProgressBar" type="ProgressBar" parent="HUD" unique_id=813161358]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 320.0
+offset_right = 630.0
+offset_bottom = 323.0
+theme = ExtResource("8_j5wjh")
+theme_override_styles/background = SubResource("StyleBoxFlat_u2l1p")
+theme_override_styles/fill = SubResource("StyleBoxFlat_hve3p")
+max_value = 15000.0
+value = 1.5
+show_percentage = false
+
+[node name="ExplosiveBulletsText" type="Label" parent="HUD" unique_id=843992065]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 295.0
+offset_right = 547.0
+offset_bottom = 318.0
+theme = ExtResource("8_j5wjh")
+text = "Explosive Bullets: 0"
+
+[node name="GameCutscenes" type="AnimationPlayer" parent="." unique_id=1947357251 groups=["StartingCutscene"]]
+process_mode = 3
+libraries/ = SubResource("AnimationLibrary_hve3p")
+autoplay = &"starting_cutscene"
+
+[node name="StartLabel" type="Label" parent="." unique_id=58548552]
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -148.5
+offset_top = 81.0
+offset_right = 148.5
+offset_bottom = -188.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(0, 0)
+theme = ExtResource("8_j5wjh")
+theme_override_font_sizes/font_size = 80
+text = "START!"
+horizontal_alignment = 1
+vertical_alignment = 1

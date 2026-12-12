@@ -7,6 +7,7 @@ class_name Explosion
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$CollisionShape2D.shape.radius = explosion_radius
+	ScreenShakeManager.screen_shake(explosion_radius / 2, 0.5)
 	await get_tree().create_timer(0.03).timeout
 	$CollisionShape2D.disabled = true
 

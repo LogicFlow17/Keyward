@@ -19,6 +19,9 @@ config/icon="res://icon.svg"
 
 KeyManager="*uid://d2wl22uiwca5x"
 GameplayManager="*uid://psma1bqlsopj"
+ScreenShakeManager="*uid://b5sxrdd6tortv"
+HitStopManager="*uid://bus5x56w1svwj"
+GameStateManager="*uid://dba55selaghy3"
 
 [display]
 
@@ -30,6 +33,9 @@ window/stretch/mode="canvas_items"
 
 Projectiles=""
 Player=""
+Camera=""
+Game=""
+StartingCutscene=""
 
 [input]
 

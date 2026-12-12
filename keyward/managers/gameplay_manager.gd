@@ -7,7 +7,8 @@ var basic_enemy = load("res://enemy/basic_enemy.tscn")
 @export var wave = 0
 @export var combo = 0
 @export var combo_timer = 1.0
-@export var wave_timer = 10.0
+@export var wave_timer = 15.0
+@export var explosive_bullet_progress = 0
 @export var enemy_grid = []
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -23,9 +24,10 @@ func _process(delta: float) -> void:
 	wave_timer = max(wave_timer - delta, 0.0)
 	if combo_timer == 0.0:
 		combo = 0
+		score_added = 0
 	if wave_timer == 0.0:
 		new_wave()
-		wave_timer = 20.0
+		wave_timer = 15.0
 
 func new_wave():
 	wave += 1
@@ -40,8 +42,13 @@ func new_wave():
 	spawn_wave()
 
 func add_score(amount):
-	score += int(amount * (combo_timer + 1))
-	score_added = int(amount * (combo_timer + 1))
+	var score_to_add = int(amount * (combo_timer + 1))
+	score += score_to_add
+	score_added += score_to_add
+	explosive_bullet_progress += score_to_add
+	if explosive_bullet_progress > 15000:
+		get_tree().get_first_node_in_group("Player").explosive_bullets_amount += 3
+		explosive_bullet_progress -= 15000
 	combo += 1
 	combo_timer = 1.5
 

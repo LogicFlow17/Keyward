@@ -23,6 +23,9 @@ func shoot_key(keys):
 	bullet.velocity = bullet_velocity
 	bullet.enemy_bullet = shoot_enemy_bullets
 	bullet.explosive_bullet = shoot_explosive_bullets
+	if shoot_explosive_bullets:
+		for i in (5 - len(keys)):
+			bullet.keys.append(null)
 	get_tree().get_first_node_in_group("Projectiles").add_child(bullet)
 	if not animation_player.is_playing():
 		animation_player.play("shoot")

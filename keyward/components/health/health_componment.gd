@@ -19,12 +19,13 @@ func _process(delta: float) -> void:
 	pass
 
 func take_damage(area: Area2D):
-	if area is Bullet:
-		health -= len(area.keys)
-	elif area is Explosion:
-		health -= area.explosion_strength
-	if health <= 0:
-		emit_signal("died")
-	else:
-		animation_player.play("hit")
-		emit_signal("hit")
+	if health > 0:
+		if area is Bullet:
+			health -= len(area.keys)
+		elif area is Explosion:
+			health -= area.explosion_strength
+		if health <= 0:
+			emit_signal("died")
+		else:
+			animation_player.play("hit")
+			emit_signal("hit")

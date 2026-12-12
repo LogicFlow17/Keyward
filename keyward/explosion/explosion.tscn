@@ -1,9 +1,60 @@
 [gd_scene format=3 uid="uid://btjna8pugmwvx"]
 
 [ext_resource type="Script" uid="uid://frabnwipx7jh" path="res://explosion/explosion.gd" id="1_echoh"]
+[ext_resource type="Texture2D" uid="uid://cn82d1m1ckkgo" path="res://explosion/explosion.png" id="2_pim3w"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u2l1p"]
 resource_local_to_scene = true
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ran55"]
+atlas = ExtResource("2_pim3w")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4jg8r"]
+atlas = ExtResource("2_pim3w")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tic5l"]
+atlas = ExtResource("2_pim3w")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c071"]
+atlas = ExtResource("2_pim3w")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d0cwp"]
+atlas = ExtResource("2_pim3w")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pim3w"]
+atlas = ExtResource("2_pim3w")
+region = Rect2(0, 0, 1, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_uieia"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_ran55")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4jg8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tic5l")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c071")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d0cwp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pim3w")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 20.0
+}]
 
 [node name="Explosion" type="Area2D" unique_id=1562093178]
 collision_layer = 4
@@ -14,6 +65,11 @@ script = ExtResource("1_echoh")
 shape = SubResource("CircleShape2D_u2l1p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1829520043]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_uieia")
+autoplay = "default"
+frame = 5
+frame_progress = 1.0
 
 [node name="Timer" type="Timer" parent="." unique_id=981364115]
 one_shot = true

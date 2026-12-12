@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://cvoah55m8n0fu" path="res://components/enemy_detect/enemy_grid_component.gd" id="5_tql8b"]
 [ext_resource type="Texture2D" uid="uid://c8wwmusiko526" path="res://enemy/BasicEnemy4.png" id="6_585y5"]
 [ext_resource type="Texture2D" uid="uid://j5egdrlaitt8" path="res://enemy/BasicEnemy5.png" id="7_uieia"]
+[ext_resource type="Theme" uid="uid://bwxcmad30uumk" path="res://gui/default_theme.tres" id="8_uieia"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
 resource_local_to_scene = true
@@ -98,7 +99,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"4",
-"speed": 5.0
+"speed": 20.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -109,7 +110,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"5",
-"speed": 5.0
+"speed": 20.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_mj27f"]
@@ -203,13 +204,15 @@ shape = SubResource("RectangleShape2D_u2l1p")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=147379951]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_u2l1p")
-animation = &"5"
+animation = &"4"
+frame_progress = 0.25311136
 
 [node name="HealthLabel" type="Label" parent="Sprite2D" unique_id=1015241839]
 offset_left = -6.0
 offset_top = -6.0
 offset_right = 5.5
 offset_bottom = 6.5
+theme = ExtResource("8_uieia")
 theme_override_font_sizes/font_size = 7
 text = "1"
 horizontal_alignment = 2
