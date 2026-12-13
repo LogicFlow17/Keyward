@@ -2,11 +2,16 @@
 
 [ext_resource type="Script" uid="uid://dqe8enb178oeb" path="res://enemy/basic_enemy.gd" id="1_mj27f"]
 [ext_resource type="Script" uid="uid://p30jlls4f725" path="res://components/health/health_componment.gd" id="1_ppra6"]
+[ext_resource type="AudioStream" uid="uid://b4d6vnh2lp48q" path="res://components/health/hit.mp3" id="3_1kbts"]
 [ext_resource type="Script" uid="uid://1bbkv0lpf8md" path="res://bullet/bullet_shooter.gd" id="3_pmsee"]
 [ext_resource type="Texture2D" uid="uid://bcrp8t8cf6aw6" path="res://enemy/BasicEnemy3.png" id="3_tql8b"]
 [ext_resource type="Texture2D" uid="uid://trie3xfo1pvq" path="res://enemy/BasicEnemy2.png" id="4_hfyau"]
 [ext_resource type="Texture2D" uid="uid://b2jq8dbknt5cw" path="res://enemy/BasicEnemy1.png" id="5_5ulx6"]
 [ext_resource type="Script" uid="uid://cvoah55m8n0fu" path="res://components/enemy_detect/enemy_grid_component.gd" id="5_tql8b"]
+[ext_resource type="Texture2D" uid="uid://c8wwmusiko526" path="res://enemy/BasicEnemy4.png" id="6_585y5"]
+[ext_resource type="Texture2D" uid="uid://j5egdrlaitt8" path="res://enemy/BasicEnemy5.png" id="7_uieia"]
+[ext_resource type="Theme" uid="uid://bwxcmad30uumk" path="res://gui/default_theme.tres" id="8_uieia"]
+[ext_resource type="AudioStream" uid="uid://c6t7eer8vwdrk" path="res://bullet/8bit_gunloop_explosion.wav" id="10_yuv16"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
 resource_local_to_scene = true
@@ -34,6 +39,22 @@ region = Rect2(0, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_5ulx6"]
 atlas = ExtResource("3_tql8b")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_50tle"]
+atlas = ExtResource("6_585y5")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbunq"]
+atlas = ExtResource("6_585y5")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hunk4"]
+atlas = ExtResource("7_uieia")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_68qhp"]
+atlas = ExtResource("7_uieia")
 region = Rect2(16, 0, 16, 16)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_u2l1p"]
@@ -69,6 +90,28 @@ animations = [{
 }],
 "loop": 1,
 "name": &"3",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_50tle")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbunq")
+}],
+"loop": 1,
+"name": &"4",
+"speed": 20.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hunk4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_68qhp")
+}],
+"loop": 1,
+"name": &"5",
 "speed": 20.0
 }]
 
@@ -146,12 +189,18 @@ _data = {
 motion_mode = 1
 script = ExtResource("1_mj27f")
 
-[node name="HealthComponent" type="Node" parent="." unique_id=922685076 node_paths=PackedStringArray("hitbox", "animation_player")]
+[node name="HealthComponent" type="Node" parent="." unique_id=922685076 node_paths=PackedStringArray("hitbox", "animation_player", "hit_sound_effect")]
 script = ExtResource("1_ppra6")
 max_health = 3
 hitbox = NodePath("../Hurtbox")
 animation_player = NodePath("../AnimationPlayer")
+hit_sound_effect = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://p30jlls4f725"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="HealthComponent" unique_id=1204640546]
+stream = ExtResource("3_1kbts")
+volume_db = -25.0
+pitch_scale = 2.0
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=185526152]
 collision_layer = 2
@@ -163,23 +212,30 @@ shape = SubResource("RectangleShape2D_u2l1p")
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=147379951]
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_u2l1p")
-animation = &"3"
+animation = &"4"
 
 [node name="HealthLabel" type="Label" parent="Sprite2D" unique_id=1015241839]
 offset_left = -6.0
 offset_top = -6.0
 offset_right = 5.5
 offset_bottom = 6.5
+theme = ExtResource("8_uieia")
 theme_override_font_sizes/font_size = 7
 text = "1"
 horizontal_alignment = 2
 
-[node name="BulletShooter" type="Marker2D" parent="." unique_id=1086558816 node_paths=PackedStringArray("animation_player")]
+[node name="BulletShooter" type="Marker2D" parent="." unique_id=1086558816 node_paths=PackedStringArray("animation_player", "shoot_noise")]
 position = Vector2(-30, 0)
 script = ExtResource("3_pmsee")
 bullet_velocity = Vector2(-100, 0)
 animation_player = NodePath("../AnimationPlayer")
+shoot_noise = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://1bbkv0lpf8md"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="BulletShooter" unique_id=1694860485]
+stream = ExtResource("10_yuv16")
+volume_db = -30.0
+pitch_scale = 1.5
 
 [node name="MovementTimer" type="Timer" parent="." unique_id=1768599594]
 wait_time = 2.0

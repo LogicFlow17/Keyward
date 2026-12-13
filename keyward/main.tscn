@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://c7f8g5g3wpw4k"]
+
+[ext_resource type="Theme" uid="uid://bwxcmad30uumk" path="res://gui/default_theme.tres" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bssmqtjxj5x3a" path="res://gui/title_screen.gd" id="1_lquwl"]
+[ext_resource type="Texture2D" uid="uid://b1v3ruirachet" path="res://player/PlayerSprite.png" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://kh7mw8uwag1y" path="res://bullet/bullet.tscn" id="3_lquwl"]
+[ext_resource type="Texture2D" uid="uid://trie3xfo1pvq" path="res://enemy/BasicEnemy2.png" id="4_7mycd"]
+
+[sub_resource type="Animation" id="Animation_ig7tw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeEffect/ColorRect:modulate:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_0xm2m"]
+resource_name = "transition_in"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("FadeEffect/ColorRect:modulate:a")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 0.6, 1.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, 1.0, 1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h2yge"]
+_data = {
+&"RESET": SubResource("Animation_ig7tw"),
+&"transition_in": SubResource("Animation_0xm2m")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_272bh"]
+atlas = ExtResource("2_1bvp3")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5vw27"]
+atlas = ExtResource("2_1bvp3")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_u2l1p"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_272bh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5vw27")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kek77"]
+atlas = ExtResource("4_7mycd")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4c57u"]
+atlas = ExtResource("4_7mycd")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_efxa6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kek77")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4c57u")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[node name="Main" type="Node" unique_id=354395361]
+process_mode = 3
+
+[node name="FadeEffect" type="CanvasLayer" parent="." unique_id=1257522015]
+
+[node name="ColorRect" type="ColorRect" parent="FadeEffect" unique_id=1845058976]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1587829370]
+libraries/ = SubResource("AnimationLibrary_h2yge")
+
+[node name="TitleScreen" type="Control" parent="." unique_id=2021042960]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_lquwl")
+
+[node name="Background" type="ColorRect" parent="TitleScreen" unique_id=292273804]
+z_index = -2
+layout_mode = 0
+offset_left = -66.0
+offset_top = -46.0
+offset_right = 711.0
+offset_bottom = 414.0
+mouse_filter = 2
+color = Color(0, 0, 0.07450981, 1)
+
+[node name="Title" type="Label" parent="TitleScreen" unique_id=1700627319]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 35.0
+offset_right = 641.0
+offset_bottom = 114.0
+theme = ExtResource("1_ig7tw")
+theme_override_font_sizes/font_size = 70
+text = "Keyward"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayButton" type="Button" parent="TitleScreen" unique_id=483281036]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 276.0
+offset_right = 400.0
+offset_bottom = 324.0
+theme = ExtResource("1_ig7tw")
+theme_override_font_sizes/font_size = 35
+text = "Play"
+
+[node name="PlayerShip" type="AnimatedSprite2D" parent="TitleScreen" unique_id=694263364]
+position = Vector2(149, 229.00002)
+rotation = -0.13962634
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_u2l1p")
+autoplay = "default"
+frame_progress = 0.41437036
+
+[node name="Bullet" parent="TitleScreen" unique_id=1906977566 instance=ExtResource("3_lquwl")]
+position = Vector2(259, 214.99997)
+rotation = -0.13962634
+scale = Vector2(2, 2)
+keys = [76]
+enemy_bullet = false
+
+[node name="EnemyShip" type="AnimatedSprite2D" parent="TitleScreen" unique_id=623570714]
+position = Vector2(458, 185.99998)
+rotation = -0.13962634
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_efxa6")
+autoplay = "default"
+frame_progress = 0.41437036
+
+[node name="Bullet2" parent="TitleScreen" unique_id=296593083 instance=ExtResource("3_lquwl")]
+position = Vector2(378, 198.99998)
+rotation = -0.13962634
+scale = Vector2(2, 2)
+keys = [null, 68]
+
+[connection signal="pressed" from="TitleScreen/PlayButton" to="TitleScreen" method="_on_play_button_pressed"]

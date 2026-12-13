@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Keyward"
-run/main_scene="uid://do4q4ipmamk5j"
+run/main_scene="uid://c7f8g5g3wpw4k"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
@@ -19,6 +19,9 @@ config/icon="res://icon.svg"
 
 KeyManager="*uid://d2wl22uiwca5x"
 GameplayManager="*uid://psma1bqlsopj"
+ScreenShakeManager="*uid://b5sxrdd6tortv"
+HitStopManager="*uid://bus5x56w1svwj"
+GameStateManager="*uid://dba55selaghy3"
 
 [display]
 
@@ -30,6 +33,10 @@ window/stretch/mode="canvas_items"
 
 Projectiles=""
 Player=""
+Camera=""
+Game=""
+StartingCutscene=""
+Enemies=""
 
 [input]
 

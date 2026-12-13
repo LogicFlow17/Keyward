@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://ixxjjxlikjs1" path="res://player/player.gd" id="1_rkbax"]
 [ext_resource type="Texture2D" uid="uid://b1v3ruirachet" path="res://player/PlayerSprite.png" id="2_g1dw6"]
 [ext_resource type="Script" uid="uid://1bbkv0lpf8md" path="res://bullet/bullet_shooter.gd" id="3_g1dw6"]
+[ext_resource type="AudioStream" uid="uid://c6t7eer8vwdrk" path="res://bullet/8bit_gunloop_explosion.wav" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://p30jlls4f725" path="res://components/health/health_componment.gd" id="4_yw30f"]
+[ext_resource type="AudioStream" uid="uid://b4d6vnh2lp48q" path="res://components/health/hit.mp3" id="6_g6k8r"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_yw30f"]
 atlas = ExtResource("2_g1dw6")
@@ -77,7 +79,7 @@ _data = {
 &"shoot": SubResource("Animation_hfyau")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=460816699 groups=["Player"]]
+[node name="Player" type="CharacterBody2D" unique_id=460816699]
 motion_mode = 1
 script = ExtResource("1_rkbax")
 
@@ -87,20 +89,33 @@ sprite_frames = SubResource("SpriteFrames_u2l1p")
 autoplay = "default"
 frame_progress = 0.49714127
 
-[node name="BulletShooter" type="Marker2D" parent="." unique_id=1879351528 node_paths=PackedStringArray("animation_player")]
+[node name="BulletShooter" type="Marker2D" parent="." unique_id=1879351528 node_paths=PackedStringArray("animation_player", "shoot_noise")]
+visible = false
 position = Vector2(28, 0)
 script = ExtResource("3_g1dw6")
 bullet_velocity = Vector2(400, 0)
 shoot_enemy_bullets = false
 animation_player = NodePath("../AnimationPlayer")
+shoot_noise = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://1bbkv0lpf8md"
 
-[node name="HealthComponent" type="Node" parent="." unique_id=2011958291 node_paths=PackedStringArray("hitbox", "animation_player")]
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="BulletShooter" unique_id=1860292530]
+stream = ExtResource("4_qjkh3")
+volume_db = -30.0
+pitch_scale = 1.5
+
+[node name="HealthComponent" type="Node" parent="." unique_id=2011958291 node_paths=PackedStringArray("hitbox", "animation_player", "hit_sound_effect")]
 script = ExtResource("4_yw30f")
 max_health = 5
 hitbox = NodePath("../Hurtbox")
 animation_player = NodePath("../AnimationPlayer")
+hit_sound_effect = NodePath("AudioStreamPlayer")
 metadata/_custom_type_script = "uid://p30jlls4f725"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="HealthComponent" unique_id=1402185715]
+stream = ExtResource("6_g6k8r")
+volume_db = -25.0
+pitch_scale = 2.0
 
 [node name="Hurtbox" type="Area2D" parent="." unique_id=120526327]
 collision_layer = 2
@@ -118,3 +133,6 @@ shape = SubResource("RectangleShape2D_yw30f")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2038247595]
 libraries/ = SubResource("AnimationLibrary_yw30f")
+
+[connection signal="died" from="HealthComponent" to="." method="_on_health_component_died"]
+[connection signal="hit" from="HealthComponent" to="." method="_on_health_component_hit"]

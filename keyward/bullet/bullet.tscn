@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://61242222b7vr" path="res://bullet/bullet.gd" id="1_k2aps"]
 [ext_resource type="Shader" uid="uid://bldit1vcyvnkd" path="res://bullet/bullet.gdshader" id="2_0qjqd"]
 [ext_resource type="Texture2D" uid="uid://bjwtoo21u3dw6" path="res://bullet/Bullet.png" id="2_6wip1"]
+[ext_resource type="Theme" uid="uid://bwxcmad30uumk" path="res://gui/default_theme.tres" id="2_xvnxm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u2l1p"]
 resource_local_to_scene = true
@@ -49,16 +50,17 @@ animations = [{
 collision_layer = 4
 collision_mask = 6
 script = ExtResource("1_k2aps")
-colour_pallettes = Array[PackedColorArray]([PackedColorArray(1, 0.5647059, 0.14117648, 1, 1, 0.7058824, 0.14117648, 1, 1, 0.7882353, 0.05490196, 1), PackedColorArray(0.5882353, 0.26666668, 0.6, 1, 0.6862745, 0.3137255, 0.7019608, 1, 0.8235294, 0.3764706, 0.8392157, 1)])
+colour_pallettes = Array[PackedColorArray]([PackedColorArray(1, 0.5647059, 0.14117648, 1, 1, 0.7058824, 0.14117648, 1, 1, 0.7882353, 0.05490196, 1), PackedColorArray(0.5882353, 0.26666668, 0.6, 1, 0.6862745, 0.3137255, 0.7019608, 1, 0.8235294, 0.3764706, 0.8392157, 1), PackedColorArray(0.31764707, 0.70980394, 0.38039216, 1, 0.3882353, 0.87058824, 0.46666667, 1, 0.7294118, 1, 0.7607843, 1), PackedColorArray(0.8, 0.39607844, 0.007843138, 1, 0.8784314, 0.43529412, 0.007843138, 1, 0.92156863, 0.50980395, 0.08235294, 1), PackedColorArray(0.34117648, 0.5921569, 0.65882355, 1, 0.43137255, 0.7529412, 0.8392157, 1, 0.48235294, 0.84313726, 0.9411765, 1), PackedColorArray(1, 0, 0, 1, 1, 0.2627451, 0.24705882, 1, 1, 0.29411766, 0, 1)])
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=483697069]
 shape = SubResource("RectangleShape2D_u2l1p")
 
 [node name="BulletKeyText" type="Label" parent="." unique_id=1197670550]
 offset_left = -49.0
-offset_top = -12.0
+offset_top = -10.0
 offset_right = 51.0
-offset_bottom = 18.0
+offset_bottom = 20.0
+theme = ExtResource("2_xvnxm")
 theme_override_font_sizes/font_size = 16
 horizontal_alignment = 1
 
