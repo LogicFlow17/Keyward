@@ -15,7 +15,7 @@ func _process(delta: float) -> void:
 	$BulletShooter.shoot_explosive_bullets = explosive_bullets_amount > 0
 
 func _input(event: InputEvent):
-	if event is InputEventKey and event.pressed and not KeyManager.check_if_key_pressed(event.keycode):
+	if event is InputEventKey and event.pressed and not KeyManager.check_if_key_pressed(event.keycode) and GameStateManager.current_state == GameStateManager.States.PLAYING:
 		KeyManager.add_key(event.keycode, true)
 		$BulletShooter.shoot_key([event.keycode])
 		explosive_bullets_amount = max(explosive_bullets_amount - 1, 0)

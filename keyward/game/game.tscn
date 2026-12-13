@@ -452,6 +452,7 @@ process_mode = 3
 anchor_mode = 0
 
 [node name="Stars" type="Control" parent="Space" unique_id=1303412968]
+z_index = -1
 layout_mode = 3
 anchors_preset = 0
 offset_left = -706.0
@@ -461,6 +462,7 @@ mouse_filter = 2
 script = ExtResource("4_vsp63")
 
 [node name="HUD" type="Control" parent="." unique_id=1331785470]
+z_index = 1
 layout_mode = 3
 anchors_preset = 0
 offset_top = 200.0
@@ -1266,3 +1268,4 @@ script = ExtResource("11_mfdv2")
 stream = ExtResource("12_qf6n1")
 volume_db = -25.0
 autoplay = true
+playback_type = 1
