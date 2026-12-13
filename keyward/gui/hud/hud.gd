@@ -16,6 +16,7 @@ func _process(delta: float) -> void:
 	$ComboProgressBar.visible = GameplayManager.combo > 1
 	$ComboProgressBar.value = GameplayManager.combo_timer
 	$AddedScoreLabel.text = "+"+str(GameplayManager.score_added)
-	$HealthBar.value = get_tree().get_first_node_in_group("Player").get_node("HealthComponent").health
+	if get_tree().get_first_node_in_group("Player"):
+		$HealthBar.value = get_tree().get_first_node_in_group("Player").get_node("HealthComponent").health
+		$ExplosiveBulletsText.text = "Explosive Bullets: "+str(get_tree().get_first_node_in_group("Player").explosive_bullets_amount)
 	$ExplosiveBulletProgressBar.value = GameplayManager.explosive_bullet_progress
-	$ExplosiveBulletsText.text = "Explosive Bullets: "+str(get_tree().get_first_node_in_group("Player").explosive_bullets_amount)

@@ -1,13 +1,18 @@
 [gd_scene format=3 uid="uid://do4q4ipmamk5j"]
 
-[ext_resource type="Script" uid="uid://bkuca7nvdp4cu" path="res://game.gd" id="1_80nbo"]
+[ext_resource type="Script" uid="uid://bkuca7nvdp4cu" path="res://game/game.gd" id="1_80nbo"]
 [ext_resource type="PackedScene" uid="uid://bin1pfmkw56fp" path="res://player/player.tscn" id="2_e2o6t"]
 [ext_resource type="Script" uid="uid://c33dx7qxa2e8x" path="res://player/player_movement.gd" id="3_feb5d"]
 [ext_resource type="Texture2D" uid="uid://wynsr0entpix" path="res://gui/hud/keyboard/Keyboard.png" id="4_7jktm"]
 [ext_resource type="Script" uid="uid://duimnqeuibip7" path="res://gui/hud/hud.gd" id="4_eow3j"]
+[ext_resource type="Script" uid="uid://d1g5auqa5yjo1" path="res://game/star/stars_container.gd" id="4_vsp63"]
 [ext_resource type="PackedScene" uid="uid://bua6wc8ryy4ua" path="res://gui/hud/keyboard/key_panel.tscn" id="5_eow3j"]
+[ext_resource type="Texture2D" uid="uid://dm6ylcrq7ko7h" path="res://gui/hud/ControlPanel.png" id="5_hve3p"]
 [ext_resource type="Shader" uid="uid://sw2w5ipoq0br" path="res://gui/hud/keyboard/keyboard.gdshader" id="5_ryrav"]
 [ext_resource type="Theme" uid="uid://bwxcmad30uumk" path="res://gui/default_theme.tres" id="8_j5wjh"]
+[ext_resource type="Script" uid="uid://cr4thxfa26i8t" path="res://gui/game_over_screen/game_over_screen.gd" id="9_vef74"]
+[ext_resource type="Script" uid="uid://bcu1avp6nrodu" path="res://gui/game_over_screen/play_again_button.gd" id="11_mfdv2"]
+[ext_resource type="AudioStream" uid="uid://bsu8kyictfekj" path="res://game/bgm.wav" id="12_qf6n1"]
 
 [sub_resource type="Curve2D" id="Curve2D_fc0e3"]
 _data = {
@@ -115,6 +120,214 @@ tracks/4/keys = {
 "update": 0,
 "values": [Vector2(0, 200)]
 }
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("GameOverScreen/GameOverPanel:offset_transform_scale")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 0)]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("GameOverScreen/GameOverPanel/GameOverLabel:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("GameOverScreen/GameOverPanel/ScoreLabel:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("GameOverScreen/GameOverPanel/WaveLabel:visible")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("GameOverScreen/GameOverPanel/HighestComboLabel:visible")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/10/type = "value"
+tracks/10/imported = false
+tracks/10/enabled = true
+tracks/10/path = NodePath("GameOverScreen/GameOverPanel/HighestScoreAddedLabel:visible")
+tracks/10/interp = 1
+tracks/10/loop_wrap = true
+tracks/10/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/11/type = "value"
+tracks/11/imported = false
+tracks/11/enabled = true
+tracks/11/path = NodePath("GameOverScreen/GameOverPanel/PlayAgainButton:visible")
+tracks/11/interp = 1
+tracks/11/loop_wrap = true
+tracks/11/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/12/type = "value"
+tracks/12/imported = false
+tracks/12/enabled = true
+tracks/12/path = NodePath("Music:volume_db")
+tracks/12/interp = 1
+tracks/12/loop_wrap = true
+tracks/12/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-25.0]
+}
+
+[sub_resource type="Animation" id="Animation_mfdv2"]
+resource_name = "game_over"
+length = 2.5000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("GameOverScreen/GameOverPanel:offset_transform_scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.5666666, 0.9),
+"transitions": PackedFloat32Array(1, 0.12074213),
+"update": 0,
+"values": [Vector2(1, 0), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("GameOverScreen/GameOverPanel/GameOverLabel:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.5666666, 1.3666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("GameOverScreen/GameOverPanel/ScoreLabel:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5666666, 1.5666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("GameOverScreen/GameOverPanel/WaveLabel:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5666666, 1.7666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("GameOverScreen/GameOverPanel/HighestComboLabel:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.5666666, 1.9666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("GameOverScreen/GameOverPanel/HighestScoreAddedLabel:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0.5666666, 2.1666665),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("GameOverScreen/GameOverPanel/PlayAgainButton:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.5666666, 2.3666666),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("HUD:position")
+tracks/7/interp = 2
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 1.0333333),
+"transitions": PackedFloat32Array(0.42044818, 0.39229226),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 200)]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("Music:volume_db")
+tracks/8/interp = 2
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-25.0, -80.0]
+}
 
 [sub_resource type="Animation" id="Animation_hve3p"]
 resource_name = "started_cutscene"
@@ -158,7 +371,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_vef74"]
 resource_name = "starting_cutscene"
-length = 2.0
+length = 1.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -166,7 +379,7 @@ tracks/0/path = NodePath("Space/Player:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
+"times": PackedFloat32Array(0, 1.5),
 "transitions": PackedFloat32Array(1, 0.5),
 "update": 0,
 "values": [Vector2(-600, 164), Vector2(50, 164)]
@@ -178,7 +391,7 @@ tracks/1/path = NodePath("Space/Camera2D:offset:x")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 2),
+"times": PackedFloat32Array(0, 1.5),
 "transitions": PackedFloat32Array(1, 0.5),
 "update": 0,
 "values": [-650.0, 0.0]
@@ -187,16 +400,29 @@ tracks/1/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hve3p"]
 _data = {
 &"RESET": SubResource("Animation_j5wjh"),
+&"game_over": SubResource("Animation_mfdv2"),
 &"started_cutscene": SubResource("Animation_hve3p"),
 &"starting_cutscene": SubResource("Animation_vef74")
 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nalyj"]
+bg_color = Color(0.03577422, 0.089784496, 0.2041257, 1)
+border_width_left = 8
+border_width_top = 8
+border_width_right = 8
+border_width_bottom = 8
+border_color = Color(0.26293245, 0.26293245, 0.26293245, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="Game" type="Node" unique_id=1333059479 groups=["Game"]]
 script = ExtResource("1_80nbo")
 
 [node name="Space" type="Node2D" parent="." unique_id=66399095]
 
-[node name="Player" parent="Space" unique_id=460816699 instance=ExtResource("2_e2o6t")]
+[node name="Player" parent="Space" unique_id=460816699 groups=["Player"] instance=ExtResource("2_e2o6t")]
 position = Vector2(50, 180)
 
 [node name="PlayerPath" type="Path2D" parent="Space" unique_id=1859738592]
@@ -225,28 +451,35 @@ color = Color(0, 0, 0.07450981, 1)
 process_mode = 3
 anchor_mode = 0
 
+[node name="Stars" type="Control" parent="Space" unique_id=1303412968]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -706.0
+offset_right = 709.0
+offset_bottom = 362.0
+mouse_filter = 2
+script = ExtResource("4_vsp63")
+
 [node name="HUD" type="Control" parent="." unique_id=1331785470]
 layout_mode = 3
 anchors_preset = 0
 offset_top = 200.0
 offset_right = 640.0
-offset_bottom = 560.00006
+offset_bottom = 560.0002
 script = ExtResource("4_eow3j")
 
-[node name="ColorRect" type="ColorRect" parent="HUD" unique_id=954665306]
+[node name="Sprite2D" type="Sprite2D" parent="HUD" unique_id=1715936231]
 z_index = -2
-layout_mode = 0
-offset_left = 1.0
-offset_top = 283.0
-offset_right = 641.0
-offset_bottom = 383.0
-color = Color(0.36659503, 0.36659437, 0.36659467, 1)
+position = Vector2(0, 280)
+scale = Vector2(2, 2)
+texture = ExtResource("5_hve3p")
+centered = false
 
 [node name="WaveLabel" type="Label" parent="HUD" unique_id=312403256]
 layout_mode = 0
-offset_left = 505.0
+offset_left = 491.0
 offset_top = 328.0
-offset_right = 632.0
+offset_right = 618.0
 offset_bottom = 351.0
 theme = ExtResource("8_j5wjh")
 text = "Wave 1"
@@ -254,18 +487,19 @@ horizontal_alignment = 2
 
 [node name="ScoreLabel" type="Label" parent="HUD" unique_id=841000883]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 326.0
-offset_right = 132.0
-offset_bottom = 358.0
+offset_left = 22.0
+offset_top = 327.0
+offset_right = 194.0
+offset_bottom = 359.0
 theme = ExtResource("8_j5wjh")
-theme_override_font_sizes/font_size = 23
+theme_override_font_sizes/font_size = 20
 text = "Score: 0"
 
 [node name="Keyboard" type="Control" parent="HUD" unique_id=2053531037]
 anchors_preset = 0
+offset_top = -1.0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 39.0
 
 [node name="KeyPanel" parent="HUD/Keyboard" unique_id=514286532 instance=ExtResource("5_eow3j")]
 z_index = -2
@@ -816,28 +1050,29 @@ region_rect = Rect2(0, 0, 8.346298, 13.110744)
 
 [node name="ComboLabel" type="Label" parent="HUD" unique_id=1063422626]
 layout_mode = 0
-offset_left = 4.0
-offset_top = 290.0
-offset_right = 82.0
-offset_bottom = 313.0
+offset_left = 25.0
+offset_top = 294.0
+offset_right = 109.0
+offset_bottom = 317.0
 theme = ExtResource("8_j5wjh")
 theme_override_colors/font_color = Color(0, 0.70980394, 0.70980394, 1)
+theme_override_font_sizes/font_size = 13
 text = "x1 Combo"
 
 [node name="AddedScoreLabel" type="Label" parent="HUD" unique_id=436562953]
 layout_mode = 0
-offset_left = 3.0
+offset_left = 21.0
 offset_top = 311.0
-offset_right = 43.0
+offset_right = 61.0
 offset_bottom = 334.0
 theme = ExtResource("8_j5wjh")
 theme_override_colors/font_color = Color(0.24313726, 0.9019608, 0.21960784, 1)
 
 [node name="ComboProgressBar" type="ProgressBar" parent="HUD" unique_id=1489229884]
 layout_mode = 0
-offset_left = 4.0
+offset_left = 25.0
 offset_top = 309.0
-offset_right = 81.0
+offset_right = 102.0
 offset_bottom = 312.0
 theme = ExtResource("8_j5wjh")
 theme_override_styles/background = SubResource("StyleBoxFlat_u2l1p")
@@ -848,10 +1083,10 @@ show_percentage = false
 
 [node name="WaveProgressBar" type="ProgressBar" parent="HUD" unique_id=268134559]
 layout_mode = 0
-offset_left = 553.0
-offset_top = 350.0
-offset_right = 630.0
-offset_bottom = 353.0
+offset_left = 541.0
+offset_top = 349.0
+offset_right = 618.0
+offset_bottom = 352.0
 theme = ExtResource("8_j5wjh")
 theme_override_styles/background = SubResource("StyleBoxFlat_u2l1p")
 theme_override_styles/fill = SubResource("StyleBoxFlat_6cnel")
@@ -861,9 +1096,9 @@ show_percentage = false
 
 [node name="HealthBar" type="ProgressBar" parent="HUD" unique_id=1157160635]
 layout_mode = 0
-offset_left = 420.0
+offset_left = 450.0
 offset_top = 349.0
-offset_right = 497.0
+offset_right = 527.0
 offset_bottom = 352.0
 theme = ExtResource("8_j5wjh")
 theme_override_styles/background = SubResource("StyleBoxFlat_u2l1p")
@@ -874,19 +1109,19 @@ show_percentage = false
 
 [node name="HealthLabel" type="Label" parent="HUD" unique_id=30624894]
 layout_mode = 0
-offset_left = 420.0
+offset_left = 450.0
 offset_top = 328.0
-offset_right = 547.0
+offset_right = 577.0
 offset_bottom = 351.0
 theme = ExtResource("8_j5wjh")
 text = "Health:"
 
 [node name="ExplosiveBulletProgressBar" type="ProgressBar" parent="HUD" unique_id=813161358]
 layout_mode = 0
-offset_left = 420.0
-offset_top = 320.0
-offset_right = 630.0
-offset_bottom = 323.0
+offset_left = 450.0
+offset_top = 314.0
+offset_right = 618.0
+offset_bottom = 317.0
 theme = ExtResource("8_j5wjh")
 theme_override_styles/background = SubResource("StyleBoxFlat_u2l1p")
 theme_override_styles/fill = SubResource("StyleBoxFlat_hve3p")
@@ -896,11 +1131,12 @@ show_percentage = false
 
 [node name="ExplosiveBulletsText" type="Label" parent="HUD" unique_id=843992065]
 layout_mode = 0
-offset_left = 420.0
-offset_top = 295.0
-offset_right = 547.0
-offset_bottom = 318.0
+offset_left = 449.0
+offset_top = 298.0
+offset_right = 649.0
+offset_bottom = 321.0
 theme = ExtResource("8_j5wjh")
+theme_override_font_sizes/font_size = 13
 text = "Explosive Bullets: 0"
 
 [node name="GameCutscenes" type="AnimationPlayer" parent="." unique_id=1947357251 groups=["StartingCutscene"]]
@@ -926,3 +1162,107 @@ theme_override_font_sizes/font_size = 80
 text = "START!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="GameOverScreen" type="Control" parent="." unique_id=786517942]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+offset_right = 639.0
+offset_bottom = 361.0
+mouse_filter = 2
+script = ExtResource("9_vef74")
+
+[node name="GameOverPanel" type="Panel" parent="GameOverScreen" unique_id=1612162558]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.5
+offset_top = -110.5
+offset_right = 190.5
+offset_bottom = 109.5
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+offset_transform_scale = Vector2(1, 0)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nalyj")
+
+[node name="GameOverLabel" type="Label" parent="GameOverScreen/GameOverPanel" unique_id=1524524498]
+visible = false
+layout_mode = 0
+offset_left = 8.0
+offset_top = 19.0
+offset_right = 372.0
+offset_bottom = 59.0
+theme = ExtResource("8_j5wjh")
+theme_override_font_sizes/font_size = 35
+text = "Game Over!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="GameOverScreen/GameOverPanel" unique_id=108553828]
+visible = false
+layout_mode = 0
+offset_top = 64.0
+offset_right = 380.0
+offset_bottom = 87.0
+theme = ExtResource("8_j5wjh")
+text = "Score:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WaveLabel" type="Label" parent="GameOverScreen/GameOverPanel" unique_id=1220854533]
+visible = false
+layout_mode = 0
+offset_top = 84.0
+offset_right = 380.0
+offset_bottom = 107.0
+theme = ExtResource("8_j5wjh")
+text = "Wave: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighestComboLabel" type="Label" parent="GameOverScreen/GameOverPanel" unique_id=1205046902]
+visible = false
+layout_mode = 0
+offset_top = 112.0
+offset_right = 380.0
+offset_bottom = 135.0
+theme = ExtResource("8_j5wjh")
+theme_override_font_sizes/font_size = 12
+text = "Highest Combo: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HighestScoreAddedLabel" type="Label" parent="GameOverScreen/GameOverPanel" unique_id=1625832673]
+visible = false
+layout_mode = 0
+offset_top = 129.0
+offset_right = 380.0
+offset_bottom = 152.0
+theme = ExtResource("8_j5wjh")
+theme_override_font_sizes/font_size = 12
+text = "Highest Score Added: "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PlayAgainButton" type="Button" parent="GameOverScreen/GameOverPanel" unique_id=232852713]
+process_mode = 3
+visible = false
+layout_mode = 0
+offset_left = 137.0
+offset_top = 163.0
+offset_right = 247.0
+offset_bottom = 194.0
+mouse_force_pass_scroll_events = false
+theme = ExtResource("8_j5wjh")
+text = "Play Again"
+script = ExtResource("11_mfdv2")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=228274057]
+stream = ExtResource("12_qf6n1")
+volume_db = -25.0
+autoplay = true

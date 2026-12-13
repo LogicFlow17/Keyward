@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://cqjw2xnwudlet"]
+
+[ext_resource type="Script" uid="uid://gv45jhw28147" path="res://game/star/star.gd" id="1_5uepm"]
+
+[node name="Star" type="ColorRect" unique_id=1197998216]
+offset_right = 1.0
+offset_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.24705882)
+script = ExtResource("1_5uepm")

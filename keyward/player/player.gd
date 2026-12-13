@@ -7,7 +7,7 @@ var held_keys = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	add_to_group("Player")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -17,15 +17,8 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent):
 	if event is InputEventKey and event.pressed and not KeyManager.check_if_key_pressed(event.keycode):
 		KeyManager.add_key(event.keycode, true)
-		if Input.is_action_pressed("hold_bullets"):
-			held_keys.append(event.keycode)
-		else:
-			$BulletShooter.shoot_key([event.keycode])
-			explosive_bullets_amount = max(explosive_bullets_amount - 1, 0)
-	elif Input.is_action_just_released("hold_bullets") and len(held_keys) > 0:
-		$BulletShooter.shoot_key(held_keys.duplicate())
+		$BulletShooter.shoot_key([event.keycode])
 		explosive_bullets_amount = max(explosive_bullets_amount - 1, 0)
-		held_keys.clear()
 
 
 func _on_health_component_hit() -> void:
@@ -38,8 +31,8 @@ func _on_health_component_died() -> void:
 	explosion.explosion_radius = 0
 	explosion.global_position = global_position
 	get_tree().get_first_node_in_group("Projectiles").call_deferred("add_child",explosion)
-	ScreenShakeManager.screen_shake(100.0, 1.0)
+	ScreenShakeManager.screen_shake(50.0, 1.0)
 	HitStopManager.hit_stop(1)
 	await get_tree().create_timer(1.0, true, false, true).timeout
+	GameStateManager.transition_to_state(GameStateManager.States.DIED)
 	queue_free()
-	get_tree().paused = true

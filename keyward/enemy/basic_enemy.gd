@@ -31,7 +31,7 @@ func make_move():
 	#elif get_tree().get_first_node_in_group("Player") and get_tree().get_first_node_in_group("Player").global_position.y - global_position.y > 2 and $EnemyGridComponent.right_open and config.enemy_type > 1:
 		#$Sprite2D.position.y -= 32
 		#$EnemyGridComponent.move_enemy(1)
-	if get_tree().get_first_node_in_group("Player") and $EnemyGridComponent.unobstructed:
+	if get_tree().get_first_node_in_group("Player") and $EnemyGridComponent.unobstructed and GameplayManager.wave_timer > 0.3:
 		var keys_to_shoot = []
 		for key in config.enemy_type:
 			if len(KeyManager.enemy_keys) > 0:
@@ -40,7 +40,7 @@ func make_move():
 			else:
 				keys_to_shoot.insert(0, null)
 		$BulletShooter.shoot_key(keys_to_shoot)
-		$MovementTimer.start(float(randi_range(35 - config.enemy_type, 3)) / 10.0)
+	$MovementTimer.start(float(randi_range(35 - config.enemy_type, 3)) / 10.0)
 
 func enemy_hit():
 	$Sprite2D/HealthLabel.text = str($HealthComponent.health)
@@ -61,5 +61,5 @@ func enemy_died():
 		explosion.global_position = global_position
 		get_tree().get_first_node_in_group("Projectiles").call_deferred("add_child", explosion)
 	GameplayManager.add_score(150 + ((config.enemy_type - 1) * 200))
-	ScreenShakeManager.screen_shake(3, 0.2)
+	ScreenShakeManager.screen_shake(3.0, 0.2)
 	queue_free()

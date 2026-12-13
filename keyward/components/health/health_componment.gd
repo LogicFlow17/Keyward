@@ -7,6 +7,7 @@ signal hit
 @export var health: int
 @export var hitbox: Area2D
 @export var animation_player: AnimationPlayer
+@export var hit_sound_effect: AudioStreamPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,14 +19,17 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func take_damage(area: Area2D):
+func take_damage(area):
 	if health > 0:
 		if area is Bullet:
 			health -= len(area.keys)
 		elif area is Explosion:
 			health -= area.explosion_strength
+		elif area is int:
+			health -= area
 		if health <= 0:
 			emit_signal("died")
 		else:
 			animation_player.play("hit")
+			hit_sound_effect.play()
 			emit_signal("hit")

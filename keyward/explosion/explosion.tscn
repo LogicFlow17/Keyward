@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://frabnwipx7jh" path="res://explosion/explosion.gd" id="1_echoh"]
 [ext_resource type="Texture2D" uid="uid://cn82d1m1ckkgo" path="res://explosion/explosion.png" id="2_pim3w"]
+[ext_resource type="AudioStream" uid="uid://fw3b6ddg6yab" path="res://explosion/explosion.wav" id="3_mp546"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u2l1p"]
 resource_local_to_scene = true
@@ -65,6 +66,7 @@ script = ExtResource("1_echoh")
 shape = SubResource("CircleShape2D_u2l1p")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1829520043]
+process_mode = 3
 scale = Vector2(2, 2)
 sprite_frames = SubResource("SpriteFrames_uieia")
 autoplay = "default"
@@ -74,5 +76,11 @@ frame_progress = 1.0
 [node name="Timer" type="Timer" parent="." unique_id=981364115]
 one_shot = true
 autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2129218626]
+stream = ExtResource("3_mp546")
+volume_db = -25.0
+pitch_scale = 2.0
+autoplay = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
