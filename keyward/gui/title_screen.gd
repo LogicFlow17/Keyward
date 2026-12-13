@@ -14,4 +14,6 @@ func _process(delta: float) -> void:
 func _on_play_button_pressed() -> void:
 	GameStateManager.transition_to_state(GameStateManager.States.INTRO)
 	await get_tree().create_timer(0.5).timeout
+	$Bullet.queue_free()
+	$Bullet2.queue_free()
 	visible = false
